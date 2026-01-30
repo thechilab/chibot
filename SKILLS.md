@@ -1,3 +1,4 @@
+
 # 🧠 ChiBot Architecture & Skills Reference (v32.0)
 
 **Target Audience:** System Owners, Contributors, and Self-Improving AI Agents.
