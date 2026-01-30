@@ -1,103 +1,108 @@
+Here are the professional documentation files for your repository. These reflect the latest **v37 Architecture** we just built, including the Email Intelligence Engine and the Board of Directors personas.
 
-# 🦁 ChiBot: The AI Boardroom (v32.0)
+### 1. README.md
 
-> **"It just works."** — Steve Jobs  
-> **"First Principles."** — Elon Musk
+*This file explains what the project is and how to install it.*
 
-![ChiBot Banner](https://via.placeholder.com/1000x300?text=ChiBot+v32+%7C+Security+Lock+%7C+Autonomous+AI)
+```markdown
+# 🦁 ChiBot: The Local AI Boardroom
 
-**ChiBot** is an **Autonomous AI Board of Directors** living in your computer.  
-Powered by **CrewAI**, **Ollama**, and **Python**, it assembles a team of expert agents to refine, plan, and execute your ideas—protected by a military-grade **Gatekeeper Security System**.
+> **"The best interface is no interface."** — Steve Jobs Persona  
+> **"Automate everything. Delete the part."** — Elon Musk Persona
 
-* **粵文簡介**: ChiBot 係一個住喺你電腦入面嘅 **AI 董事會**，由 Steve Jobs 同 Elon Musk 睇場。v32 版加入咗 **保安門神**，閒雜人等用唔到你隻 Bot。
-
----
-
-## ✨ Key Features (功能亮點)
-
-### 🔐 The Gatekeeper (保安系統) **[NEW]**
-* **Identity Lock**: The bot generates a **One-Time Passcode** on launch. Only the user who sends this code becomes the **Owner**.
-* **Stranger Danger**: Unauthorized users attempting to send commands will be rejected (`⛔ Access Denied`).
-* (*認主歸宗: 第一次開機要對暗號。對啱咗，佢就會鎖定你個 ID，其他人叫佢做嘢佢會當睇唔到。*)
-
-### 🧠 The Boardroom (董事會架構)
-* **Steve (The Visionary)**: Demands perfection and UX. (*Steve: 捽 Design*)
-* **Elon (The Architect)**: Optimizes for efficiency. (*Elon: 捽效率*)
-* **The Manager**: Converts vision into plans. (*經理: 出 Plan*)
-* **The Engineer**: Writes code & executes tasks. (*工程師: 寫 Code*)
-
-### ⚡ Smart Capabilities (智能功能)
-* **🗣️ Smart Router**: Distinguishes between Chat (Hi) and Work (Make a game). (*智能分流*)
-* **🕵️ Bloodhound Search**: Auto-finds `blender.exe` anywhere on C:. (*自動搵 Blender*)
-* **🚀 Instant Deployment**: Launches Streamlit apps automatically. (*自動寫 App*)
-* **🧠 Self-Evolution**: Background learning loop (On/Off toggle). (*自我進化*)
+ChiBot is a locally hosted, privacy-first AI agent framework. It places you as the CEO of a digital boardroom staffed by AI personas (Steve Jobs, Elon Musk, and a tactical Dev Team). It runs on your machine, communicates via Telegram, and possesses a background engine to ingest and organize your digital life.
 
 ---
 
-## 🛠️ Prerequisites (事前準備)
+## ⚡ Key Features
 
-1.  **[Python 3.11+](https://www.python.org/downloads/)**
-2.  **[Ollama](https://ollama.com/)** (Running in background)
-3.  **[Telegram](https://desktop.telegram.org/)** Bot Token from [@BotFather](https://t.me/BotFather).
+### 🧠 The Board of Directors (Multi-Agent System)
+ChiBot doesn't just "reply." It processes your requests through a hierarchy of agents using **CrewAI**:
+* **Steve Jobs:** Critiques output for design, simplicity, and user experience.
+* **Elon Musk:** Optimizes plans for speed, efficiency, and first-principles thinking.
+* **The Manager:** Organizes tasks, creates file structures, and delegates work.
+* **The Developer:** Executes Python code, builds apps, and runs system commands.
 
----
+### 📧 The Musk Engine (Email Intelligence)
+A background process that wakes up periodically to ingest your emails into a **Vector Database (ChromaDB)**.
+* **Semantic Search:** Don't search for keywords; search for *meaning* (e.g., "Find the most expensive invoice from last month").
+* **Read-Only Safety:** The bot indexes data but cannot send emails, ensuring you never accidentally spam a client.
+* **Privacy First:** Data lives in `./ChiBot/chroma_db` on your hard drive.
 
-## 🚀 Installation & Pairing (安裝與配對)
-
-1.  **Download** `chibot_setup.bat`.
-2.  **Place it** in a new folder (e.g., `Desktop\ChiBot`).
-3.  **Double-click** to install.
-4.  **WATCH THE CONSOLE** (Black Window)!
-    * It will display a code: `🔓 UNLOCKED. Pairing Code: 123456`
-    * (*睇住個黑畫面！佢會比個暗號你，例如 123456*)
-5.  **Go to Telegram**: Send that code to your bot immediately.
-    * (*即刻去 Telegram send 個暗號比你隻 Bot*)
-6.  **Success**: The bot replies `✅ Pairing Successful`. It is now locked to you.
-
----
-
-## 🎮 How to Use (點樣玩)
-
-**1. Chat Mode** (*吹水*)
-* "Hi", "Tell me a joke" -> Fast response.
-
-**2. Task Mode** (*做嘢*)
-* "Create a snake game" -> The Boardroom convenes. Output goes to `Output/SnakeGame`.
-* "Create a 3D model of a chair" -> Auto-launches Blender.
-* "Build a stock dashboard" -> Auto-launches Streamlit.
-
-**3. Evolution Mode** (*進化*)
-* "Start self learning" -> Activates background research.
-* "Stop self learning" -> Stops background research.
+### 🔒 Privacy & Local LLM
+* **Powered by Ollama:** Runs on Llama 3, Qwen 2.5, or DeepSeek R1 locally.
+* **No Cloud Leaks:** Your data (emails, chat logs) stays on your machine.
 
 ---
 
-## 📂 Project Structure (檔案結構)
+## 🛠️ Installation
 
-```text
-ChiBot/
-├── .owner_id           # [NEW] Stores your unique Telegram ID (Security Lock)
-├── agents/             # Persona definitions
-├── tools/              # Python tools (Blender, FileOps, Security)
-├── Output/             # 🎁 YOUR PROJECTS ARE HERE
-├── brain_memory.json   # Long-term memory
-├── chibot.py           # The Brain
-└── chibot_setup.bat    # The Installer
+### Prerequisites
+1.  **Python 3.11+** installed.
+2.  **Ollama** installed and running.
+3.  **Telegram Account** (to talk to the bot).
+
+### The One-Click Setup
+We utilize a self-containing "Quine" script to handle environments, dependencies, and configuration.
+
+1.  Download `thechibot_setup.bat`.
+2.  Run the file.
+3.  Follow the interactive CLI guide:
+    * Select Language (English/Cantonese).
+    * Choose your AI Model.
+    * Input your **Telegram Bot Token** (Guide included in script).
+    * Input your **Email App Password** (Guide included in script).
+
+```bash
+thechibot_setup.bat
 
 ```
 
 ---
 
-## ⚠️ Troubleshooting (奇難雜症)
+## 🚀 Usage
 
-* **"Access Denied"**: You are using a different Telegram account. Delete `.owner_id` to reset pairing. (*換咗帳號？刪除 .owner_id 檔案重黎一次。*)
-* **"Network Error"**: Check your VPN. (*連唔到線就開 VPN*)
-* **"Blender Missing"**: Install Blender in `C:\Program Files`.
+### Telegram Commands
+
+* `/start` - Wake up the bot and check active tools.
+* `/status` - Check if Self-Learning mode is active.
+* **Text Chat** - Just talk. If it's a simple greeting, the LLM replies. If it's a task, the Agents take over.
+* **"Start self learning"** - Activates the background researcher.
+* **"Stop self learning"** - Pauses background tasks.
+
+### Example Queries
+
+* *"Build a Streamlit app to calculate mortgage rates."*
+* *"Search my emails for the last quote from AWS."*
+* *"Research the latest AI news and save it to a file."*
 
 ---
 
-## 📜 License
+## 📂 Architecture
 
-MIT License. *Your computer, your rules.*
+```text
+ChiBot/
+├── agents/             # Persona definitions (Steve, Elon, Manager)
+├── tools/              # Python capability modules
+│   ├── email_ops.py    # RAG Engine for Email
+│   ├── file_ops.py     # Read/Write file access
+│   ├── web_ops.py      # DuckDuckGo Search
+│   └── ...
+├── chroma_db/          # Local Vector Database (Email Memory)
+├── chibot.py           # Main Loop & Telegram Listener
+└── .env                # Config (Tokens, Passwords)
+
+```
+
+## ⚠️ Security Note
+
+This bot runs code on your local machine.
+
+* **Email:** Use **App Passwords** only. Never use your real account password.
+* **Telegram:** The bot is locked to your User ID after the first pairing. Do not share the Pairing Code.
+
+---
+
+*Built with ❤️ by The Chi Lab.*
 
 ```

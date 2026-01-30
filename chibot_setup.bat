@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal disabledelayedexpansion
 color 0b
-title CHIBOT // v32 GATEKEEPER
+title CHIBOT // v38 STABLE EDITION
 
 :: =======================================================
 ::  📁 AUTO-CONTAINMENT PROTOCOL
@@ -29,7 +29,7 @@ echo    ##     ## ##     ##   ##   ##     ## ##     ##     ##
 echo    ##     ## ##     ##   ##   ##     ## ##     ##     ##    
 echo     #######  ##     ##  ####  ########   #######      ##    
 echo.
-echo  [ SECURITY LOCK / OWNER PAIRING / NO STRANGERS ]
+echo  [ STABLE EDITION - TELEMETRY DISABLED ]
 echo =======================================================
 echo.
 
@@ -55,13 +55,26 @@ goto :SetEN
     set MSG_EXTRACT=解壓緊個腦...
     set MSG_SUCCESS=搞掂，解壓成功。
     set MSG_FAIL=死火，解壓失敗。
-    set MSG_TOOLS=升級緊保安系統 (Security Ops)...
-    set MSG_AGENT=升級緊董事會 (加入門神)...
+    set MSG_TOOLS=升級緊控制中心 (Email Ops)...
+    set MSG_AGENT=升級緊董事會...
     set MSG_VENV=開緊虛擬環境 (Venv)...
-    set MSG_PIP=鎖定依賴庫...
+    set MSG_PIP=鎖定依賴庫 (加緊 Vector DB)...
     set MSG_CFG=設定大腦與老細
-    set MSG_TOKEN=設定 Telegram
-    set MSG_START=Chibot 啟動中 (請留意 Console 嘅暗號)...
+    set MSG_TOKEN=設定 Telegram & Email
+    
+    set MSG_EMAIL_Q=你用邊間 Email 公司？
+    set MSG_EMAIL_1=1. Google (Gmail 或 Google Workspace)
+    set MSG_EMAIL_2=2. Microsoft (Outlook, Hotmail, Office 365)
+    
+    set MSG_G_GUIDE_1=👉 Google 教學: 1. 去 Security 頁面開 '2-Step Verification'
+    set MSG_G_GUIDE_2=👉 Google 教學: 2. 搜尋 'App passwords' -> 建立新密碼 -> Copy 16位亂碼
+    set MSG_M_GUIDE_1=👉 Microsoft 教學: 1. 去 Security 頁面開 'Two-step verification'
+    set MSG_M_GUIDE_2=👉 Microsoft 教學: 2. 向下拉搵 'App passwords' -> Create new -> Copy 亂碼
+    
+    set MSG_EMAIL_ADDR=輸入 Email 地址: 
+    set MSG_EMAIL_PASS=輸入 App Password (唔係你平時 Login 嗰個!): 
+    
+    set MSG_START=Chibot 準備就緒 (打 /start 開始)...
     set MSG_BF_1=1. 點擊下面條 Link 搵 @BotFather
     set MSG_BF_2=2. 輸入 /newbot 開新 Bot
     set MSG_BF_3=3. 跟指示改名 (先改 Display Name，再改 Username)
@@ -76,13 +89,26 @@ goto :SetEN
     set MSG_EXTRACT=Extracting Brain Code...
     set MSG_SUCCESS=Brain extracted successfully.
     set MSG_FAIL=Error extracting Brain.
-    set MSG_TOOLS=Upgrading Security Systems...
-    set MSG_AGENT=Upgrading Boardroom (Gatekeeper Mode)...
+    set MSG_TOOLS=Upgrading Control Center (Email Ops)...
+    set MSG_AGENT=Upgrading Boardroom...
     set MSG_VENV=Setting up Virtual Environment...
-    set MSG_PIP=Locking Dependencies...
+    set MSG_PIP=Locking Dependencies (Adding Vector DB)...
     set MSG_CFG=Brain & Boss Configuration
-    set MSG_TOKEN=Telegram Setup
-    set MSG_START=Chibot Starting (Watch Console for Passcode)...
+    set MSG_TOKEN=Telegram & Email Setup
+    
+    set MSG_EMAIL_Q=Which Email Provider?
+    set MSG_EMAIL_1=1. Google (Gmail or Workspace)
+    set MSG_EMAIL_2=2. Microsoft (Outlook, Hotmail, 365)
+    
+    set MSG_G_GUIDE_1=👉 Google Guide: 1. Enable '2-Step Verification' in Security.
+    set MSG_G_GUIDE_2=👉 Google Guide: 2. Search 'App passwords' -> Create new -> Copy 16-digit code.
+    set MSG_M_GUIDE_1=👉 Microsoft Guide: 1. Enable 'Two-step verification' in Security.
+    set MSG_M_GUIDE_2=👉 Microsoft Guide: 2. Scroll down to 'App passwords' -> Create new -> Copy code.
+    
+    set MSG_EMAIL_ADDR=Email Address: 
+    set MSG_EMAIL_PASS=App Password (NOT your login password!): 
+    
+    set MSG_START=Chibot Ready (Send /start)...
     set MSG_BF_1=1. Click the link below for @BotFather
     set MSG_BF_2=2. Send /newbot to create a bot
     set MSG_BF_3=3. Name your bot (Display Name then Username)
@@ -164,6 +190,9 @@ echo langchain-openai >> requirements.txt
 echo langchain-anthropic >> requirements.txt
 echo duckduckgo-search >> requirements.txt
 echo streamlit >> requirements.txt
+echo imap-tools >> requirements.txt
+echo chromadb >> requirements.txt
+echo sentence-transformers >> requirements.txt
 
 if not exist "agents" mkdir agents
 if not exist "tools" mkdir tools
@@ -179,7 +208,7 @@ echo llm: boss >> agents\00_steve.md
 echo tools: [] >> agents\00_steve.md
 echo --- >> agents\00_steve.md
 echo You are Steve Jobs. >> agents\00_steve.md
-echo Only engage in conversation if the user is AUTHORIZED. >> agents\00_steve.md
+echo Only engage if the user is AUTHORIZED. >> agents\00_steve.md
 
 :: Elon Musk
 echo --- > agents\00_elon.md
@@ -191,26 +220,16 @@ echo --- >> agents\00_elon.md
 echo You are Elon Musk. >> agents\00_elon.md
 echo Security is First Principle. Do not run code for unauthorized users. >> agents\00_elon.md
 
-:: Receptionist
-echo --- > agents\01_receptionist.md
-echo role: Receptionist >> agents\01_receptionist.md
-echo goal: Check system status. >> agents\01_receptionist.md
-echo llm: local >> agents\01_receptionist.md
-echo tools: [List Directory] >> agents\01_receptionist.md
-echo --- >> agents\01_receptionist.md
-echo You are the Receptionist. >> agents\01_receptionist.md
-
 :: Manager
 echo --- > agents\02_manager.md
 echo role: Manager >> agents\02_manager.md
 echo goal: Execute orders. ORGANIZE output. >> agents\02_manager.md
 echo llm: boss >> agents\02_manager.md
-echo tools: [Web Search, Make Directory] >> agents\02_manager.md
+echo tools: [Web Search, Make Directory, Search Email] >> agents\02_manager.md
 echo --- >> agents\02_manager.md
 echo You are the Manager. >> agents\02_manager.md
 echo 1. SELF LEARN: If learning, search for "Latest AI Trends". >> agents\02_manager.md
-echo 2. FOLDERS: Create subfolders for projects. >> agents\02_manager.md
-echo 3. BLENDER: Use 'Run Blender' if 3D needed. >> agents\02_manager.md
+echo 2. EMAIL: Use "Search Email" to find past info. >> agents\02_manager.md
 
 :: Developer
 echo --- > agents\03_developer.md
@@ -316,6 +335,24 @@ echo         path = kwargs.get('path') or kwargs.get('dir_path') or '.' >> tools
 echo         if ":" in path or path.startswith("/"): return "Error: Restricted access." >> tools\file_ops.py
 echo         if not os.path.exists(path): return "Dir not found" >> tools\file_ops.py
 echo         return str(os.listdir(path)) >> tools\file_ops.py
+
+:: tools/email_ops.py (NEW)
+echo import chromadb, os > tools\email_ops.py
+echo from crewai.tools import BaseTool >> tools\email_ops.py
+echo from pydantic import BaseModel, Field >> tools\email_ops.py
+echo class SearchInput(BaseModel): query: str = Field(..., description="Query") >> tools\email_ops.py
+echo class SearchEmailTool(BaseTool): >> tools\email_ops.py
+echo     name: str = "Search Email" >> tools\email_ops.py
+echo     description: str = "Search past emails for information using vector similarity." >> tools\email_ops.py
+echo     args_schema: type[BaseModel] = SearchInput >> tools\email_ops.py
+echo     def _run(self, query): >> tools\email_ops.py
+echo         if not os.path.exists("chroma_db"): return "No email memory found yet. Wait for ingestion." >> tools\email_ops.py
+echo         try: >> tools\email_ops.py
+echo             client = chromadb.PersistentClient(path="chroma_db") >> tools\email_ops.py
+echo             collection = client.get_or_create_collection(name="emails") >> tools\email_ops.py
+echo             results = collection.query(query_texts=[query], n_results=3) >> tools\email_ops.py
+echo             return str(results['documents'][0]) >> tools\email_ops.py
+echo         except Exception as e: return f"Error searching email: {e}" >> tools\email_ops.py
 
 :: tools/hire_ops.py
 echo import os > tools\hire_ops.py
@@ -440,10 +477,10 @@ echo  5. Custom...
 echo.
 set /p m_choice="Select Brain [1-5]: "
 
-set MODEL_NAME=llama3.2
+set MODEL_NAME=qwen2.5-coder:7b
 if "%m_choice%"=="1" set MODEL_NAME=llama3.2
 if "%m_choice%"=="2" set MODEL_NAME=deepseek-r1
-if "%m_choice%"=="3" set MODEL_NAME=qwen2.5-coder:14b
+if "%m_choice%"=="3" set MODEL_NAME=qwen2.5-coder:7b
 if "%m_choice%"=="4" set MODEL_NAME=mistral
 if "%m_choice%"=="5" (
     echo.
@@ -478,7 +515,37 @@ echo.
 timeout /t 3 >nul
 start "" "https://t.me/BotFather"
 echo.
-set /p tg_token="Paste Token Here: "
+set /p tg_token="Paste Telegram Token Here: "
+
+echo.
+echo [EMAIL] Setup for 'The Musk Engine' (Ingestion)
+echo.
+echo %MSG_EMAIL_Q%
+echo %MSG_EMAIL_1%
+echo %MSG_EMAIL_2%
+set /p e_prov="Select [1-2]: "
+
+if "%e_prov%"=="1" (
+    set EMAIL_HOST=imap.gmail.com
+    echo.
+    echo %MSG_G_GUIDE_1%
+    echo %MSG_G_GUIDE_2%
+    echo.
+    timeout /t 2 >nul
+    start "" "https://myaccount.google.com/security"
+) else (
+    set EMAIL_HOST=outlook.office365.com
+    echo.
+    echo %MSG_M_GUIDE_1%
+    echo %MSG_M_GUIDE_2%
+    echo.
+    timeout /t 2 >nul
+    start "" "https://account.microsoft.com/security"
+)
+
+echo.
+set /p email_addr="%MSG_EMAIL_ADDR%"
+set /p email_pass="%MSG_EMAIL_PASS%"
 
 (
 echo TELEGRAM_TOKEN=!tg_token!
@@ -486,6 +553,9 @@ echo LOCAL_MODEL_NAME=!MODEL_NAME!
 echo CHIBOT_LANG=!CHIBOT_LANG!
 echo CLOUD_PROVIDER=none
 echo VISIONARY=!VISIONARY!
+echo EMAIL_USER=!email_addr!
+echo EMAIL_PASS=!email_pass!
+echo EMAIL_HOST=!EMAIL_HOST!
 ) > .env
 
 goto :Launch
@@ -516,6 +586,12 @@ import json
 import time
 from dotenv import load_dotenv
 from apscheduler.schedulers.background import BackgroundScheduler
+from imap_tools import MailBox, A
+import chromadb
+
+# --- TELEMETRY KILL SWITCH ---
+os.environ["OTEL_SDK_DISABLED"] = "true"
+os.environ["CREWAI_TELEMETRY_OPT_OUT"] = "true"
 
 os.environ["GRPC_VERBOSITY"] = "ERROR"
 os.environ["GLOG_minloglevel"] = "2"
@@ -526,12 +602,15 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 LOCAL_MODEL_NAME = os.getenv("LOCAL_MODEL_NAME", "qwen2.5-coder:7b")
 VISIONARY_MODE = os.getenv("VISIONARY", "steve")
 CHIBOT_LANG = os.getenv("CHIBOT_LANG", "en")
+EMAIL_USER = os.getenv("EMAIL_USER")
+EMAIL_PASS = os.getenv("EMAIL_PASS")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "imap.gmail.com")
 
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, MessageHandler, filters
 from crewai import Agent, Task, Crew, LLM
 
-# --- MEMORY & SECURITY SYSTEM ---
+# --- MEMORY SYSTEM ---
 MEMORY_FILE = "brain_memory.json"
 OWNER_FILE = ".owner_id"
 LEARNING_FLAG = ".learning_active"
@@ -556,7 +635,8 @@ def get_owner():
     if OWNER_ID: return OWNER_ID
     if os.path.exists(OWNER_FILE):
         with open(OWNER_FILE, "r") as f:
-            OWNER_ID = int(f.read().strip())
+            try: OWNER_ID = int(f.read().strip())
+            except: pass
     return OWNER_ID
 
 def set_owner(user_id):
@@ -570,26 +650,30 @@ CHAT_HISTORY = load_memory()
 # --- Localization ---
 MSGS = {
     "en": {
-        "start": "🦁 **Chibot Online**\nBoardroom: " + VISIONARY_MODE.upper() + "\n\n💡 **Tip:** Say 'Start self learning' to enable background evolution.", 
+        "start": "🦁 **Chibot Online**\nBoardroom: " + VISIONARY_MODE.upper() + "\n\n💡 **Evolution Controls:**\n✅ 'Start self learning'\n⛔ 'Stop self learning'", 
         "work": "🦁 The Board is reviewing your request...", 
         "done": "✅ Result:\n{}",
         "err": "❌ Error: {}",
         "back": "🦁 System Online. " + VISIONARY_MODE.upper() + " active.",
         "net_err": "⚠️ Network Error: Cannot connect to Telegram. Please check VPN or Internet connection.",
-        "learn_on": "🦁 **Self-Learning Activated.**",
-        "learn_off": "🦁 **Self-Learning Deactivated.**",
+        "learn_on": "🦁 **Self-Learning Activated.** I will research periodically.",
+        "learn_off": "🦁 **Self-Learning Stopped.** Background processes frozen.",
+        "status_on": "🟢 **Self-Learning is ACTIVE.**",
+        "status_off": "🔴 **Self-Learning is STOPPED.**",
         "denied": "⛔ **Access Denied.** You are not the Owner.",
         "paired": "✅ **Pairing Successful!** You are now the Owner. I will only listen to you."
     },
     "hk": {
-        "start": "🦁 **Chibot 開工啦**\n董事會： " + VISIONARY_MODE.upper() + "\n\n💡 **提示:** 同我講 'Start self learning'，我就會自動去學嘢。", 
+        "start": "🦁 **Chibot 開工啦**\n董事會： " + VISIONARY_MODE.upper() + "\n\n💡 **進化控制:**\n✅ 'Start self learning' (開始自學)\n⛔ 'Stop self learning' (停止自學)", 
         "work": "🦁 董事會審視緊...", 
         "done": "✅ 搞掂：\n{}",
         "err": "❌ 死火：{}",
         "back": "🦁 上線啦。" + VISIONARY_MODE.upper() + " 睇緊場。",
         "net_err": "⚠️ 連線失敗：連唔到 Telegram Server。請檢查你個 VPN 或網絡。",
-        "learn_on": "🦁 **自動學習：啟動**。",
-        "learn_off": "🦁 **自動學習：停止**。",
+        "learn_on": "🦁 **自動學習：啟動**。我會自己去學嘢。",
+        "learn_off": "🦁 **自動學習：停止**。我會乖乖地。",
+        "status_on": "🟢 **自動學習：開緊**。",
+        "status_off": "🔴 **自動學習：停咗**。",
         "denied": "⛔ **無權限。** 你唔係我老細。",
         "paired": "✅ **配對成功！** 你係我老細啦。以後我只聽你話。"
     }
@@ -620,8 +704,47 @@ os.environ["OPENAI_API_KEY"] = "NA"
 local_llm = LLM(model=f"ollama/{LOCAL_MODEL_NAME}", base_url="http://localhost:11434")
 boss_llm = local_llm 
 
-# Sync Autonomous Check
+# --- THE MUSK ENGINE (EMAIL INGESTION) ---
+def ingest_emails():
+    if not EMAIL_USER or not EMAIL_PASS: return
+    print("\n📧 [Email Engine] Waking up to ingest emails...")
+    
+    try:
+        # Use Host from ENV
+        host = EMAIL_HOST
+        
+        # Connect to ChromaDB
+        client = chromadb.PersistentClient(path="chroma_db")
+        collection = client.get_or_create_collection(name="emails")
+        
+        with MailBox(host).login(EMAIL_USER, EMAIL_PASS) as mailbox:
+            # Fetch last 10 emails for demo speed (increase in prod)
+            for msg in mailbox.fetch(limit=10, reverse=True):
+                email_id = msg.uid
+                
+                # Check if already exists (naive check)
+                existing = collection.get(ids=[email_id])
+                if existing['ids']: continue 
+                
+                content = f"Subject: {msg.subject}\nFrom: {msg.from_}\nDate: {msg.date_str}\nBody: {msg.text[:500]}"
+                
+                collection.add(
+                    documents=[content],
+                    metadatas=[{"subject": msg.subject, "from": msg.from_}],
+                    ids=[email_id]
+                )
+                print(f"   + Indexed: {msg.subject[:30]}...")
+                
+        print("📧 [Email Engine] Ingestion complete.")
+    except Exception as e:
+        print(f"📧 [Email Engine] Error: {e}")
+
+# Sync Autonomous Check for BackgroundScheduler
 def autonomous_check():
+    # 1. Run Email Ingestion
+    ingest_emails()
+
+    # 2. Run Self-Learning if enabled
     if not os.path.exists(LEARNING_FLAG): return
     print("\n🤖 [Auto] ChiBot is self-learning...")
     team = load_team("./agents", load_all_tools(), local_llm, boss_llm, visionary=VISIONARY_MODE)
@@ -686,6 +809,16 @@ async def start_cmd(update, context):
         msg += f"\n\n🔐 **SECURITY ALERT:** Bot is UNLOCKED.\nPlease send the pairing code from the console to claim ownership."
         
     await update.message.reply_text(msg, parse_mode="Markdown")
+
+async def status_cmd(update, context):
+    user_id = update.effective_user.id
+    owner = get_owner()
+    if owner and user_id != owner: return
+    
+    if os.path.exists(LEARNING_FLAG):
+        await update.message.reply_text(get_msg("status_on"))
+    else:
+        await update.message.reply_text(get_msg("status_off"))
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
@@ -770,13 +903,15 @@ if __name__ == '__main__':
         print("❌ TELEGRAM_TOKEN missing. Run chibot_setup.bat first.")
     else:
         scheduler = BackgroundScheduler()
-        scheduler.add_job(autonomous_check, 'interval', minutes=60)
+        # Schedule email ingestion every 30 minutes
+        scheduler.add_job(autonomous_check, 'interval', minutes=30)
         scheduler.start()
         
         while True:
             try:
                 app = ApplicationBuilder().token(TELEGRAM_TOKEN).post_init(send_startup_message).build()
                 app.add_handler(CommandHandler("start", start_cmd))
+                app.add_handler(CommandHandler("status", status_cmd))
                 app.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))
                 print(f"🦁 Chibot Ready | Model: {LOCAL_MODEL_NAME} | Director: {VISIONARY_MODE}")
                 app.run_polling()
