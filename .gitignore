@@ -1,0 +1,21 @@
+# Security: Never upload keys
+.env
+
+# System: Virtual Environment
+Chibot/
+venv/
+__pycache__/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+*.pyc
+.owner_id
+Output/
+logs/
