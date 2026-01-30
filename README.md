@@ -1,14 +1,3 @@
-這是一套完整的 **v32.0 (The Gatekeeper Edition)** 文檔更新方案。
-
-請在 `ChiBot` 資料夾內建立或覆蓋以下兩個檔案：`README.md` 和 `SKILLS.md`。
-
----
-
-### 📄 1. README.md (User Manual / 用戶說明書)
-
-更新了 **Security (保安)** 章節，並在安裝步驟中加入了 **Pairing (配對)** 的指示。
-
-```markdown
 # 🦁 ChiBot: The AI Boardroom (v32.0)
 
 > **"It just works."** — Steve Jobs  
