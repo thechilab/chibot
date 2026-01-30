@@ -1,108 +1,107 @@
-Here are the professional documentation files for your repository. These reflect the latest **v37 Architecture** we just built, including the Email Intelligence Engine and the Board of Directors personas.
+# 🦁 ChiBot (智寶): The AI Boardroom (v38.0)
 
-### 1. README.md
+> **"It just works."** — Steve Jobs  
+> **"First Principles."** — Elon Musk
 
-*This file explains what the project is and how to install it.*
+![ChiBot Banner](https://via.placeholder.com/1000x300?text=ChiBot+v38+%7C+Musk+Engine+%7C+Vector+Memory)
 
-```markdown
-# 🦁 ChiBot: The Local AI Boardroom
+**ChiBot (智寶)** is an **Autonomous AI Board of Directors** living in your computer.  
+Powered by **CrewAI**, **Ollama**, and **ChromaDB**, it manages your digital life with the precision of Steve Jobs and the efficiency of Elon Musk.
 
-> **"The best interface is no interface."** — Steve Jobs Persona  
-> **"Automate everything. Delete the part."** — Elon Musk Persona
-
-ChiBot is a locally hosted, privacy-first AI agent framework. It places you as the CEO of a digital boardroom staffed by AI personas (Steve Jobs, Elon Musk, and a tactical Dev Team). It runs on your machine, communicates via Telegram, and possesses a background engine to ingest and organize your digital life.
+* **粵文簡介**: ChiBot 係一個住喺你電腦入面嘅 **AI 董事會**。v38 版加入咗 **Musk Engine**，識得自動讀你啲 Email 入腦，變成過目不忘嘅私人秘書。
 
 ---
 
-## ⚡ Key Features
+## ✨ Key Features (功能亮點)
 
-### 🧠 The Board of Directors (Multi-Agent System)
-ChiBot doesn't just "reply." It processes your requests through a hierarchy of agents using **CrewAI**:
-* **Steve Jobs:** Critiques output for design, simplicity, and user experience.
-* **Elon Musk:** Optimizes plans for speed, efficiency, and first-principles thinking.
-* **The Manager:** Organizes tasks, creates file structures, and delegates work.
-* **The Developer:** Executes Python code, builds apps, and runs system commands.
+### 📧 The Musk Engine (馬斯克引擎) **[NEW]**
+* **Vector Memory**: Automatically ingests your emails (Gmail/Outlook) every 30 minutes and stores them in a local Vector Database (`ChromaDB`).
+* **Semantic Search**: You don't need keywords. Ask *"Who sent me the invoice last week?"* and it finds the answer based on meaning.
+* (*過目不忘: 自動每 30 分鐘吸一次 Email 入腦。你問佢「上星期邊個追數？」，佢即刻答到你。*)
 
-### 📧 The Musk Engine (Email Intelligence)
-A background process that wakes up periodically to ingest your emails into a **Vector Database (ChromaDB)**.
-* **Semantic Search:** Don't search for keywords; search for *meaning* (e.g., "Find the most expensive invoice from last month").
-* **Read-Only Safety:** The bot indexes data but cannot send emails, ensuring you never accidentally spam a client.
-* **Privacy First:** Data lives in `./ChiBot/chroma_db` on your hard drive.
+### 🛡️ Privacy First (私隱至上) **[NEW]**
+* **Telemetry Kill-Switch**: All tracking from CrewAI/OpenTelemetry is **DISABLED** by default. Your data never leaves your machine.
+* (*絕對私隱: 幫你熄晒所有追蹤功能。你部機嘅嘢，留返喺你部機。*)
 
-### 🔒 Privacy & Local LLM
-* **Powered by Ollama:** Runs on Llama 3, Qwen 2.5, or DeepSeek R1 locally.
-* **No Cloud Leaks:** Your data (emails, chat logs) stays on your machine.
+### 🔐 The Gatekeeper (保安門神)
+* **Identity Lock**: First launch requires a pairing code. Strangers get `⛔ Access Denied`.
+* (*認主歸宗: 第一次開機要對暗號，閒雜人等行開。*)
 
----
-
-## 🛠️ Installation
-
-### Prerequisites
-1.  **Python 3.11+** installed.
-2.  **Ollama** installed and running.
-3.  **Telegram Account** (to talk to the bot).
-
-### The One-Click Setup
-We utilize a self-containing "Quine" script to handle environments, dependencies, and configuration.
-
-1.  Download `thechibot_setup.bat`.
-2.  Run the file.
-3.  Follow the interactive CLI guide:
-    * Select Language (English/Cantonese).
-    * Choose your AI Model.
-    * Input your **Telegram Bot Token** (Guide included in script).
-    * Input your **Email App Password** (Guide included in script).
-
-```bash
-thechibot_setup.bat
-
-```
+### 🎛️ The Control Center (控制中心)
+* **Status Check**: `/status` to see if Self-Learning or Email Ingestion is active.
+* **Evolution**: "Start/Stop self learning" to toggle background research.
 
 ---
 
-## 🚀 Usage
+## 🛠️ Prerequisites (事前準備)
 
-### Telegram Commands
-
-* `/start` - Wake up the bot and check active tools.
-* `/status` - Check if Self-Learning mode is active.
-* **Text Chat** - Just talk. If it's a simple greeting, the LLM replies. If it's a task, the Agents take over.
-* **"Start self learning"** - Activates the background researcher.
-* **"Stop self learning"** - Pauses background tasks.
-
-### Example Queries
-
-* *"Build a Streamlit app to calculate mortgage rates."*
-* *"Search my emails for the last quote from AWS."*
-* *"Research the latest AI news and save it to a file."*
+1.  **[Python 3.11+](https://www.python.org/downloads/)**
+2.  **[Ollama](https://ollama.com/)** (Running in background)
+3.  **[Telegram](https://desktop.telegram.org/)** Bot Token from [@BotFather](https://t.me/BotFather).
+4.  **Email App Password** (Not your login password!):
+    * **Gmail**: Google Account -> Security -> 2-Step Verification -> App passwords.
+    * **Outlook**: Microsoft Account -> Security -> Advanced security options -> App passwords.
 
 ---
 
-## 📂 Architecture
+## 🚀 Installation (安裝教學)
+
+1.  **Download** `chibot_setup.bat`.
+2.  **Run it**.
+3.  **Follow the Wizard**:
+    * It will ask for your Email Provider (Gmail/Outlook).
+    * It will ask for your **Email Address** and **App Password**.
+4.  **Pairing**:
+    * Watch the Black Console Window for the code (e.g., `123456`).
+    * Send it to your Telegram Bot immediately.
+
+---
+
+## 🎮 How to Use (點樣玩)
+
+### 1. Email Assistant Mode (私人秘書) **[NEW]**
+* "Did I receive any email from Amazon yesterday?"
+* "Summarize the latest project update email."
+* "Search for emails about 'Invoice'."
+* (*查 Email: 直接問佢，唔洗自己 Search。*)
+
+### 2. Task Mode (做實事)
+* "Create a snake game" -> Output in `Output/`.
+* "Create a 3D model of a chair" -> Auto-launches Blender.
+* "Start self learning" -> Bot starts researching AI trends in background.
+
+### 3. Chat Mode (吹水)
+* "Hi", "Tell me a joke".
+
+---
+
+## 📂 Project Structure (檔案結構)
 
 ```text
 ChiBot/
-├── agents/             # Persona definitions (Steve, Elon, Manager)
-├── tools/              # Python capability modules
-│   ├── email_ops.py    # RAG Engine for Email
-│   ├── file_ops.py     # Read/Write file access
-│   ├── web_ops.py      # DuckDuckGo Search
-│   └── ...
-├── chroma_db/          # Local Vector Database (Email Memory)
-├── chibot.py           # Main Loop & Telegram Listener
-└── .env                # Config (Tokens, Passwords)
+├── chroma_db/          # [Memory] Vector Database storing your Emails
+├── .owner_id           # [Security] Your Telegram ID
+├── .env                # [Config] Keys & Passwords (Local only)
+├── agents/             # The DNA of Steve & Elon
+├── tools/              # Python tools (Email, Blender, FileOps)
+├── Output/             # 🎁 YOUR PROJECTS
+├── chibot.py           # The Brain
+└── chibot_setup.bat    # The Installer
 
 ```
 
-## ⚠️ Security Note
+---
 
-This bot runs code on your local machine.
+## ⚠️ Troubleshooting (奇難雜症)
 
-* **Email:** Use **App Passwords** only. Never use your real account password.
-* **Telegram:** The bot is locked to your User ID after the first pairing. Do not share the Pairing Code.
+* **"Email Login Failed"**: You probably used your *Login Password*. You MUST use an **App Password**. (*Login 唔到？肯定係你懶，無去整 App Password。*)
+* **"ChromaDB Error"**: Delete the `chroma_db` folder and restart to rebuild memory.
+* **"Network Error"**: Check VPN.
 
 ---
 
-*Built with ❤️ by The Chi Lab.*
+## 📜 License
+
+MIT License. *Your computer, your rules.*
 
 ```
