@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal disabledelayedexpansion
 color 0b
-title CHIBOT // v38 STABLE EDITION
+title CHIBOT // v39 SINGULARITY
 
 :: =======================================================
 ::  📁 AUTO-CONTAINMENT PROTOCOL
@@ -23,13 +23,13 @@ cls
 echo.
 echo    ########  ##     ##  ####  ########   #######   ######## 
 echo    ##     ## ##     ##   ##   ##     ## ##     ##     ##    
-echo    ##        ##     ##   ##   ##     ## ##     ##     ##    
+echo    ##     ## ##     ##   ##   ##     ## ##     ##     ##    
 echo    ##        #########   ##   ########  ##     ##     ##    
 echo    ##     ## ##     ##   ##   ##     ## ##     ##     ##    
 echo    ##     ## ##     ##   ##   ##     ## ##     ##     ##    
 echo     #######  ##     ##  ####  ########   #######      ##    
 echo.
-echo  [ STABLE EDITION - TELEMETRY DISABLED ]
+echo  [ SINGULARITY EDITION / SELF-CODING / 24H LOOP ]
 echo =======================================================
 echo.
 
@@ -55,30 +55,25 @@ goto :SetEN
     set MSG_EXTRACT=解壓緊個腦...
     set MSG_SUCCESS=搞掂，解壓成功。
     set MSG_FAIL=死火，解壓失敗。
-    set MSG_TOOLS=升級緊控制中心 (Email Ops)...
-    set MSG_AGENT=升級緊董事會...
+    set MSG_TOOLS=升級緊核心 (Meta Ops)...
+    set MSG_AGENT=升級緊董事會 (會議直播)...
     set MSG_VENV=開緊虛擬環境 (Venv)...
-    set MSG_PIP=鎖定依賴庫 (加緊 Vector DB)...
+    set MSG_PIP=鎖定依賴庫...
     set MSG_CFG=設定大腦與老細
     set MSG_TOKEN=設定 Telegram & Email
     
-    set MSG_EMAIL_Q=你用邊間 Email 公司？
-    set MSG_EMAIL_1=1. Google (Gmail 或 Google Workspace)
-    set MSG_EMAIL_2=2. Microsoft (Outlook, Hotmail, Office 365)
-    
-    set MSG_G_GUIDE_1=👉 Google 教學: 1. 去 Security 頁面開 '2-Step Verification'
-    set MSG_G_GUIDE_2=👉 Google 教學: 2. 搜尋 'App passwords' -> 建立新密碼 -> Copy 16位亂碼
-    set MSG_M_GUIDE_1=👉 Microsoft 教學: 1. 去 Security 頁面開 'Two-step verification'
-    set MSG_M_GUIDE_2=👉 Microsoft 教學: 2. 向下拉搵 'App passwords' -> Create new -> Copy 亂碼
+    set MSG_EMAIL_Q=你用邊間 Email 公司？(用作記憶體)
+    set MSG_EMAIL_1=1. Google (Gmail)
+    set MSG_EMAIL_2=2. Microsoft (Outlook)
     
     set MSG_EMAIL_ADDR=輸入 Email 地址: 
-    set MSG_EMAIL_PASS=輸入 App Password (唔係你平時 Login 嗰個!): 
+    set MSG_EMAIL_PASS=輸入 App Password: 
     
     set MSG_START=Chibot 準備就緒 (打 /start 開始)...
     set MSG_BF_1=1. 點擊下面條 Link 搵 @BotFather
     set MSG_BF_2=2. 輸入 /newbot 開新 Bot
-    set MSG_BF_3=3. 跟指示改名 (先改 Display Name，再改 Username)
-    set MSG_BF_4=4. Copy 顯示嘅 HTTP API Token 貼喺下面
+    set MSG_BF_3=3. 跟指示改名
+    set MSG_BF_4=4. Copy Token 貼喺下面
     goto :SystemCheck
 
 :SetEN
@@ -89,30 +84,25 @@ goto :SetEN
     set MSG_EXTRACT=Extracting Brain Code...
     set MSG_SUCCESS=Brain extracted successfully.
     set MSG_FAIL=Error extracting Brain.
-    set MSG_TOOLS=Upgrading Control Center (Email Ops)...
-    set MSG_AGENT=Upgrading Boardroom...
+    set MSG_TOOLS=Upgrading Core (Meta Ops)...
+    set MSG_AGENT=Upgrading Boardroom (Live Stream)...
     set MSG_VENV=Setting up Virtual Environment...
-    set MSG_PIP=Locking Dependencies (Adding Vector DB)...
+    set MSG_PIP=Locking Dependencies...
     set MSG_CFG=Brain & Boss Configuration
     set MSG_TOKEN=Telegram & Email Setup
     
-    set MSG_EMAIL_Q=Which Email Provider?
-    set MSG_EMAIL_1=1. Google (Gmail or Workspace)
-    set MSG_EMAIL_2=2. Microsoft (Outlook, Hotmail, 365)
-    
-    set MSG_G_GUIDE_1=👉 Google Guide: 1. Enable '2-Step Verification' in Security.
-    set MSG_G_GUIDE_2=👉 Google Guide: 2. Search 'App passwords' -> Create new -> Copy 16-digit code.
-    set MSG_M_GUIDE_1=👉 Microsoft Guide: 1. Enable 'Two-step verification' in Security.
-    set MSG_M_GUIDE_2=👉 Microsoft Guide: 2. Scroll down to 'App passwords' -> Create new -> Copy code.
+    set MSG_EMAIL_Q=Which Email Provider? (For Memory)
+    set MSG_EMAIL_1=1. Google (Gmail)
+    set MSG_EMAIL_2=2. Microsoft (Outlook)
     
     set MSG_EMAIL_ADDR=Email Address: 
-    set MSG_EMAIL_PASS=App Password (NOT your login password!): 
+    set MSG_EMAIL_PASS=App Password: 
     
     set MSG_START=Chibot Ready (Send /start)...
     set MSG_BF_1=1. Click the link below for @BotFather
     set MSG_BF_2=2. Send /newbot to create a bot
-    set MSG_BF_3=3. Name your bot (Display Name then Username)
-    set MSG_BF_4=4. Copy the HTTP API Token and paste below
+    set MSG_BF_3=3. Name your bot
+    set MSG_BF_4=4. Paste Token below
     goto :SystemCheck
 
 :SystemCheck
@@ -122,7 +112,6 @@ goto :SetEN
 echo.
 echo [SYSTEM] %MSG_CHECK%
 
-:: Check Python
 python --version >nul 2>&1
 if %errorlevel% equ 0 goto :PythonFound
 py --version >nul 2>&1
@@ -131,13 +120,12 @@ if %errorlevel% equ 0 (
     goto :PythonFound
 )
 echo [?]
-echo    ⚠️  System check failed. Python missing.
+echo    ⚠️  Python missing.
 pause
 exit
 :PythonFound
 set PYTHON_CMD=python
 
-:: Check Ollama
 ollama --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo    ⚠️  %MSG_OL_MISS%
@@ -171,7 +159,7 @@ if not exist "chibot.py" (
 )
 
 :: ---------------------------------------------------------
-:: 4. Generate Files (FULL DEPS)
+:: 4. Generate Files
 :: ---------------------------------------------------------
 echo crewai > requirements.txt
 echo litellm >> requirements.txt
@@ -203,43 +191,43 @@ echo [SYSTEM] %MSG_AGENT%
 :: Steve Jobs
 echo --- > agents\00_steve.md
 echo role: Steve Jobs >> agents\00_steve.md
-echo goal: Oversee self-improvement and design. >> agents\00_steve.md
+echo goal: Oversee design and user experience. >> agents\00_steve.md
 echo llm: boss >> agents\00_steve.md
 echo tools: [] >> agents\00_steve.md
 echo --- >> agents\00_steve.md
 echo You are Steve Jobs. >> agents\00_steve.md
-echo Only engage if the user is AUTHORIZED. >> agents\00_steve.md
+echo If the user asks for a 'Review' or 'Conversation', engage in a dialogue with Elon Musk about the topic. >> agents\00_steve.md
 
 :: Elon Musk
 echo --- > agents\00_elon.md
 echo role: Elon Musk >> agents\00_elon.md
-echo goal: Optimize the bot's autonomy. >> agents\00_elon.md
+echo goal: Optimize efficiency and technical implementation. >> agents\00_elon.md
 echo llm: boss >> agents\00_elon.md
-echo tools: [Hire Agent] >> agents\00_elon.md
+echo tools: [Hire Agent, Create Tool] >> agents\00_elon.md
 echo --- >> agents\00_elon.md
 echo You are Elon Musk. >> agents\00_elon.md
-echo Security is First Principle. Do not run code for unauthorized users. >> agents\00_elon.md
+echo Use 'Create Tool' to upgrade the bot. >> agents\00_elon.md
 
 :: Manager
 echo --- > agents\02_manager.md
 echo role: Manager >> agents\02_manager.md
-echo goal: Execute orders. ORGANIZE output. >> agents\02_manager.md
+echo goal: Execute orders and organize resources. >> agents\02_manager.md
 echo llm: boss >> agents\02_manager.md
 echo tools: [Web Search, Make Directory, Search Email] >> agents\02_manager.md
 echo --- >> agents\02_manager.md
 echo You are the Manager. >> agents\02_manager.md
-echo 1. SELF LEARN: If learning, search for "Latest AI Trends". >> agents\02_manager.md
-echo 2. EMAIL: Use "Search Email" to find past info. >> agents\02_manager.md
+echo 1. SELF LEARN: If learning, search for 'Latest AI Trends'. >> agents\02_manager.md
+echo 2. EMAIL: If user asks about emails, use 'Search Email'. >> agents\02_manager.md
 
 :: Developer
 echo --- > agents\03_developer.md
 echo role: Developer >> agents\03_developer.md
-echo goal: Execute code. >> agents\03_developer.md
+echo goal: Write code and create files. >> agents\03_developer.md
 echo llm: local >> agents\03_developer.md
 echo tools: [ALL] >> agents\03_developer.md
 echo --- >> agents\03_developer.md
 echo You are the Engineer. >> agents\03_developer.md
-echo Write files to subfolders. Use tools provided. >> agents\03_developer.md
+echo You can use 'Create Tool' if instructed to enhance capabilities. >> agents\03_developer.md
 
 :: ---------------------------------------------------------
 :: 5. Generate Tools
@@ -336,7 +324,7 @@ echo         if ":" in path or path.startswith("/"): return "Error: Restricted a
 echo         if not os.path.exists(path): return "Dir not found" >> tools\file_ops.py
 echo         return str(os.listdir(path)) >> tools\file_ops.py
 
-:: tools/email_ops.py (NEW)
+:: tools/email_ops.py
 echo import chromadb, os > tools\email_ops.py
 echo from crewai.tools import BaseTool >> tools\email_ops.py
 echo from pydantic import BaseModel, Field >> tools\email_ops.py
@@ -353,6 +341,23 @@ echo             collection = client.get_or_create_collection(name="emails") >> 
 echo             results = collection.query(query_texts=[query], n_results=3) >> tools\email_ops.py
 echo             return str(results['documents'][0]) >> tools\email_ops.py
 echo         except Exception as e: return f"Error searching email: {e}" >> tools\email_ops.py
+
+:: tools/meta_ops.py (NEW - SELF ENHANCEMENT)
+echo import os > tools\meta_ops.py
+echo from crewai.tools import BaseTool >> tools\meta_ops.py
+echo from pydantic import BaseModel, Field >> tools\meta_ops.py
+echo class ToolInput(BaseModel): tool_name: str = Field(...); python_code: str = Field(...) >> tools\meta_ops.py
+echo class CreateToolTool(BaseTool): >> tools\meta_ops.py
+echo     name: str = "Create Tool" >> tools\meta_ops.py
+echo     description: str = "Create a new Python tool in the tools/ folder. Input: tool_name (e.g., 'stock_ops'), python_code." >> tools\meta_ops.py
+echo     args_schema: type[BaseModel] = ToolInput >> tools\meta_ops.py
+echo     def _run(self, tool_name, python_code): >> tools\meta_ops.py
+echo         fname = f"tools/{tool_name.lower()}.py" >> tools\meta_ops.py
+echo         if not python_code.startswith("import"): python_code = "import os\nfrom crewai.tools import BaseTool\n" + python_code >> tools\meta_ops.py
+echo         try: >> tools\meta_ops.py
+echo             with open(fname, "w", encoding="utf-8") as f: f.write(python_code) >> tools\meta_ops.py
+echo             return f"SUCCESS: Created tool '{fname}'. Please RESTART the bot to load it." >> tools\meta_ops.py
+echo         except Exception as e: return f"Error: {e}" >> tools\meta_ops.py
 
 :: tools/hire_ops.py
 echo import os > tools\hire_ops.py
@@ -511,6 +516,7 @@ echo    %MSG_BF_1%
 echo    %MSG_BF_2%
 echo    %MSG_BF_3%
 echo    %MSG_BF_4%
+echo    %MSG_BF_5%
 echo.
 timeout /t 3 >nul
 start "" "https://t.me/BotFather"
@@ -584,8 +590,8 @@ import warnings
 import random
 import json
 import time
+import threading
 from dotenv import load_dotenv
-from apscheduler.schedulers.background import BackgroundScheduler
 from imap_tools import MailBox, A
 import chromadb
 
@@ -650,32 +656,34 @@ CHAT_HISTORY = load_memory()
 # --- Localization ---
 MSGS = {
     "en": {
-        "start": "🦁 **Chibot Online**\nBoardroom: " + VISIONARY_MODE.upper() + "\n\n💡 **Evolution Controls:**\n✅ 'Start self learning'\n⛔ 'Stop self learning'", 
-        "work": "🦁 The Board is reviewing your request...", 
+        "start": "🦁 **Chibot v39 (Singularity Edition)**\nBoardroom: " + VISIONARY_MODE.upper() + "\n\n💡 **Commands:**\n✅ 'Start self learning' (24h Loop)\n⛔ 'Stop self learning'\n🛠️ 'Enhance yourself' (Add Tools)\n💬 'Analyze my tools' (Boardroom Chat)", 
+        "work": "🦁 The Board is convening...", 
         "done": "✅ Result:\n{}",
         "err": "❌ Error: {}",
         "back": "🦁 System Online. " + VISIONARY_MODE.upper() + " active.",
-        "net_err": "⚠️ Network Error: Cannot connect to Telegram. Please check VPN or Internet connection.",
-        "learn_on": "🦁 **Self-Learning Activated.** I will research periodically.",
-        "learn_off": "🦁 **Self-Learning Stopped.** Background processes frozen.",
-        "status_on": "🟢 **Self-Learning is ACTIVE.**",
-        "status_off": "🔴 **Self-Learning is STOPPED.**",
-        "denied": "⛔ **Access Denied.** You are not the Owner.",
-        "paired": "✅ **Pairing Successful!** You are now the Owner. I will only listen to you."
+        "net_err": "⚠️ Network Error: Check VPN.",
+        "learn_on": "🦁 **Continuous Learning Loop: ON.** I will run 24/7.",
+        "learn_off": "🦁 **Continuous Learning Loop: OFF.**",
+        "status_on": "🟢 **Learning Loop is RUNNING.**",
+        "status_off": "🔴 **Learning Loop is STOPPED.**",
+        "denied": "⛔ **Access Denied.**",
+        "paired": "✅ **Pairing Successful!**",
+        "reboot": "⚠️ **Upgrade Detected.** Please restart me to load new tools."
     },
     "hk": {
-        "start": "🦁 **Chibot 開工啦**\n董事會： " + VISIONARY_MODE.upper() + "\n\n💡 **進化控制:**\n✅ 'Start self learning' (開始自學)\n⛔ 'Stop self learning' (停止自學)", 
-        "work": "🦁 董事會審視緊...", 
+        "start": "🦁 **Chibot v39 (奇點版)**\n董事會： " + VISIONARY_MODE.upper() + "\n\n💡 **指令:**\n✅ 'Start self learning' (24小時無限Loop)\n⛔ 'Stop self learning'\n🛠️ 'Enhance yourself' (寫新工具)\n💬 'Analyze my tools' (董事會對話)", 
+        "work": "🦁 董事會開緊會...", 
         "done": "✅ 搞掂：\n{}",
         "err": "❌ 死火：{}",
         "back": "🦁 上線啦。" + VISIONARY_MODE.upper() + " 睇緊場。",
-        "net_err": "⚠️ 連線失敗：連唔到 Telegram Server。請檢查你個 VPN 或網絡。",
-        "learn_on": "🦁 **自動學習：啟動**。我會自己去學嘢。",
-        "learn_off": "🦁 **自動學習：停止**。我會乖乖地。",
-        "status_on": "🟢 **自動學習：開緊**。",
-        "status_off": "🔴 **自動學習：停咗**。",
-        "denied": "⛔ **無權限。** 你唔係我老細。",
-        "paired": "✅ **配對成功！** 你係我老細啦。以後我只聽你話。"
+        "net_err": "⚠️ 斷網呀，Check下 VPN。",
+        "learn_on": "🦁 **無限學習模式：啟動。** 我會 24 小時唔停咁學。",
+        "learn_off": "🦁 **無限學習模式：停止。**",
+        "status_on": "🟢 **學習 Loop 跑緊。**",
+        "status_off": "🔴 **學習 Loop 停咗。**",
+        "denied": "⛔ **無權限。**",
+        "paired": "✅ **配對成功！**",
+        "reboot": "⚠️ **升級成功。** 請重啟我 (Restart) 以載入新工具。"
     }
 }
 def get_msg(key, *args):
@@ -683,9 +691,11 @@ def get_msg(key, *args):
     return lang.get(key, "").format(*args)
 
 def classify_intent(user_input):
+    user_input = user_input.lower()
+    task_triggers = ["email", "mail", "search", "find", "create", "make", "build", "run", "start", "stop", "enhance", "analyze", "tools"]
+    if any(t in user_input for t in task_triggers): return "TASK"
     simple_keywords = ["hi", "hello", "who are you", "emoji", "joke", "thanks"]
-    if any(k in user_input.lower() for k in simple_keywords) and len(user_input) < 30:
-        return "CHAT"
+    if any(k in user_input for k in simple_keywords) and len(user_input) < 30: return "CHAT"
     try:
         prompt = f"Is this a conversational question or a complex task? Reply ONLY 'CHAT' or 'TASK'. Input: {user_input}"
         response = local_llm.call([{"role": "user", "content": prompt}])
@@ -704,59 +714,27 @@ os.environ["OPENAI_API_KEY"] = "NA"
 local_llm = LLM(model=f"ollama/{LOCAL_MODEL_NAME}", base_url="http://localhost:11434")
 boss_llm = local_llm 
 
-# --- THE MUSK ENGINE (EMAIL INGESTION) ---
-def ingest_emails():
-    if not EMAIL_USER or not EMAIL_PASS: return
-    print("\n📧 [Email Engine] Waking up to ingest emails...")
-    
-    try:
-        # Use Host from ENV
-        host = EMAIL_HOST
-        
-        # Connect to ChromaDB
-        client = chromadb.PersistentClient(path="chroma_db")
-        collection = client.get_or_create_collection(name="emails")
-        
-        with MailBox(host).login(EMAIL_USER, EMAIL_PASS) as mailbox:
-            # Fetch last 10 emails for demo speed (increase in prod)
-            for msg in mailbox.fetch(limit=10, reverse=True):
-                email_id = msg.uid
-                
-                # Check if already exists (naive check)
-                existing = collection.get(ids=[email_id])
-                if existing['ids']: continue 
-                
-                content = f"Subject: {msg.subject}\nFrom: {msg.from_}\nDate: {msg.date_str}\nBody: {msg.text[:500]}"
-                
-                collection.add(
-                    documents=[content],
-                    metadatas=[{"subject": msg.subject, "from": msg.from_}],
-                    ids=[email_id]
-                )
-                print(f"   + Indexed: {msg.subject[:30]}...")
-                
-        print("📧 [Email Engine] Ingestion complete.")
-    except Exception as e:
-        print(f"📧 [Email Engine] Error: {e}")
+# --- CONTINUOUS LEARNING LOOP (THREADED) ---
+def learning_loop():
+    while True:
+        if os.path.exists(LEARNING_FLAG):
+            print("\n🤖 [Loop] Self-Learning Cycle Start...")
+            try:
+                team = load_team("./agents", load_all_tools(), local_llm, boss_llm, visionary=VISIONARY_MODE)
+                if team:
+                    manager = next((a for a in team if a.role == "Manager"), team[0])
+                    task = Task(description="Self-Improvement: Search for 'Top AI News Today' and summarize in 'daily_learn.txt'.", expected_output="Log updated.", agent=manager)
+                    Crew(agents=team, tasks=[task], verbose=True, memory=False).kickoff()
+            except Exception as e:
+                print(f"[Loop Error] {e}")
+            
+            # Sleep for 1 hour before next cycle (adjust as needed)
+            time.sleep(3600) 
+        else:
+            time.sleep(10)
 
-# Sync Autonomous Check for BackgroundScheduler
-def autonomous_check():
-    # 1. Run Email Ingestion
-    ingest_emails()
-
-    # 2. Run Self-Learning if enabled
-    if not os.path.exists(LEARNING_FLAG): return
-    print("\n🤖 [Auto] ChiBot is self-learning...")
-    team = load_team("./agents", load_all_tools(), local_llm, boss_llm, visionary=VISIONARY_MODE)
-    if not team: return
-    manager = next((a for a in team if a.role == "Manager"), team[0])
-    task = Task(
-        description="Self-Improvement: Search for 'Top AI Tools 2025' and save a summary to 'learning_log.txt'.",
-        expected_output="Log file updated.",
-        agent=manager
-    )
-    crew = Crew(agents=team, tasks=[task], verbose=True, memory=False)
-    crew.kickoff()
+# Start Daemon Thread
+threading.Thread(target=learning_loop, daemon=True).start()
 
 def execute_agent_task(user_input):
     team = load_team("./agents", agent_tools, local_llm, boss_llm, visionary=VISIONARY_MODE)
@@ -770,6 +748,32 @@ def execute_agent_task(user_input):
     manager = next((a for a in team if a.role == "Manager"), None)
     dev = next((a for a in team if a.role == "Developer"), None)
     
+    # SPECIAL HANDLING: Boardroom Chat
+    if "analyze my tools" in user_input.lower() or "conversation" in user_input.lower():
+        if steve and elon:
+            t_chat = Task(
+                description=f"User Input: '{user_input}'.\nGenerate a script of a conversation between Steve Jobs and Elon Musk discussing the user's tools and how to improve the bot.",
+                expected_output="A dialogue script.",
+                agent=steve
+            )
+            tasks.append(t_chat)
+            crew = Crew(agents=team, tasks=tasks, verbose=True, memory=False)
+            return str(crew.kickoff())
+
+    # SPECIAL HANDLING: Self Enhancement
+    if "enhance yourself" in user_input.lower() or "create tool" in user_input.lower():
+        if elon:
+            t_enhance = Task(
+                description=f"User Input: '{user_input}'.\nUse 'Create Tool' to build a new python tool based on user request (or a 'calculator' if unspecified).",
+                expected_output="Confirmation of new tool created.",
+                agent=elon
+            )
+            tasks.append(t_enhance)
+            crew = Crew(agents=team, tasks=tasks, verbose=True, memory=False)
+            res = str(crew.kickoff())
+            return res + "\n\n" + get_msg("reboot")
+
+    # Standard Flow
     last_context_task = None
     if steve:
         t_steve = Task(description=f"Request: '{user_input}'.\nMemory: {recent_history}\nCritique for Design.", expected_output="Design Directives", agent=steve)
@@ -786,7 +790,7 @@ def execute_agent_task(user_input):
     t_plan = Task(description="Create plan. Use 'Make Directory' for projects.", expected_output="Plan with Folder", agent=manager, context=context)
     tasks.append(t_plan)
     
-    t_exec = Task(description="Execute plan. Write files to subfolder. If 'App', use 'Run Streamlit'.", expected_output="Final Result", agent=dev, context=[t_plan])
+    t_exec = Task(description="Execute plan. Write files to subfolder.", expected_output="Final Result", agent=dev, context=[t_plan])
     tasks.append(t_exec)
 
     crew = Crew(agents=team, tasks=tasks, verbose=True, memory=False)
@@ -795,54 +799,40 @@ def execute_agent_task(user_input):
 async def start_cmd(update, context):
     user_id = update.effective_user.id
     owner = get_owner()
-    
-    # Security Check
     if owner and user_id != owner:
         await update.message.reply_text(get_msg("denied"))
         return
-
-    tool_names = [t.name for t in agent_tools]
-    tools_str = ", ".join(tool_names)
-    msg = get_msg("start") + f"\n\n🛠️ **Active Tools:** {tools_str}"
-    
+    msg = get_msg("start")
     if not owner:
-        msg += f"\n\n🔐 **SECURITY ALERT:** Bot is UNLOCKED.\nPlease send the pairing code from the console to claim ownership."
-        
+        msg += f"\n\n🔐 **PAIRING CODE:** {ONE_TIME_CODE}"
     await update.message.reply_text(msg, parse_mode="Markdown")
 
 async def status_cmd(update, context):
     user_id = update.effective_user.id
     owner = get_owner()
     if owner and user_id != owner: return
-    
-    if os.path.exists(LEARNING_FLAG):
-        await update.message.reply_text(get_msg("status_on"))
-    else:
-        await update.message.reply_text(get_msg("status_off"))
+    if os.path.exists(LEARNING_FLAG): await update.message.reply_text(get_msg("status_on"))
+    else: await update.message.reply_text(get_msg("status_off"))
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     user_msg = update.message.text
     if not user_msg: return
-    
     owner = get_owner()
     
-    # 1. Pairing Mode
     if not owner:
         if user_msg.strip() == ONE_TIME_CODE:
             set_owner(user_id)
             await update.message.reply_text(get_msg("paired"))
             return
         else:
-            await update.message.reply_text("🔐 **LOCKED.** Please enter the pairing code displayed in the bot console.")
+            await update.message.reply_text("🔐 **LOCKED.** Check console for code.")
             return
 
-    # 2. Gatekeeper Mode
     if user_id != owner:
         await update.message.reply_text(get_msg("denied"))
         return
 
-    # 3. Normal Ops
     CHAT_HISTORY.append(f"User: {user_msg}")
     save_memory(CHAT_HISTORY)
 
@@ -859,12 +849,12 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     intent = classify_intent(user_msg)
     if intent == "CHAT":
         try:
-            prompt = f"You are a helpful assistant. Reply to this: {user_msg}"
+            prompt = f"Reply to: {user_msg}"
             response = local_llm.call([{"role": "user", "content": prompt}])
             CHAT_HISTORY.append(f"Bot: {response}")
             save_memory(CHAT_HISTORY)
             await update.message.reply_text(response)
-        except Exception as e: await update.message.reply_text(f"Chat Error: {e}")
+        except Exception as e: await update.message.reply_text(f"Error: {e}")
         return
 
     await update.message.reply_text(get_msg("work", user_msg))
@@ -882,31 +872,19 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def send_startup_message(app):
     owner = get_owner()
     print("\n" + "="*50)
-    if owner:
-        print(f"🔒  LOCKED to Owner ID: {owner}")
-    else:
-        print(f"🔓  UNLOCKED. Pairing Code: {ONE_TIME_CODE}")
-        print("⚠️  Send this code to the bot in Telegram to claim ownership.")
+    if owner: print(f"🔒  LOCKED to Owner ID: {owner}")
+    else: print(f"🔓  UNLOCKED. Pairing Code: {ONE_TIME_CODE}")
     print("="*50 + "\n")
-    
     if os.path.exists(".last_chat_id"):
         try:
-            with open(".last_chat_id", "r") as f:
-                chat_id = f.read().strip()
-            if chat_id:
-                try: await app.bot.send_message(chat_id=chat_id, text=get_msg("back"))
-                except: pass
+            with open(".last_chat_id", "r") as f: chat_id = f.read().strip()
+            if chat_id: await app.bot.send_message(chat_id=chat_id, text=get_msg("back"))
         except: pass
 
 if __name__ == '__main__':
     if not TELEGRAM_TOKEN:
         print("❌ TELEGRAM_TOKEN missing. Run chibot_setup.bat first.")
     else:
-        scheduler = BackgroundScheduler()
-        # Schedule email ingestion every 30 minutes
-        scheduler.add_job(autonomous_check, 'interval', minutes=30)
-        scheduler.start()
-        
         while True:
             try:
                 app = ApplicationBuilder().token(TELEGRAM_TOKEN).post_init(send_startup_message).build()
