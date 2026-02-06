@@ -1,121 +1,132 @@
-**We want to talk about "Home".**
-(我們想談談「家」。)
+# 🦁 ChiBot: The Sovereign AI Companion
 
-For the last ten years, everyone has been pushing you to the cloud. Your photos, your files, your brain... they want it all on their servers.
-(過去十年，每個人都把你推向雲端。你的照片、你的檔案、你的大腦……他們要把這一切都放在他們的伺服器上。)
+> **"Stop renting your intelligence. Own it."**
 
-But we believe the best experience isn't thousands of miles away. **It's right here.**
-(但我們相信，最好的體驗不在千里之外。**就在這裡。**)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Backend](https://img.shields.io/badge/LLM-Ollama-black)](https://ollama.com/)
+[![Framework](https://img.shields.io/badge/Agent-CrewAI-red)](https://www.crewai.com/)
 
-**ChiBot v45.3.**
-
-It runs completely on your machine.
-(它完全在你的電腦上運行。)
-
-Not just because it's private—though it is—but because it's **yours**. It’s faster. It’s always there. Even when the internet cuts out, your intelligence remains.
-(不只是為了私隱——雖然它確實很私隱——而是因為它是**你的**。它更快。它永遠都在。即使網路斷了，你的智慧依然存在。)
-
-**It creates a direct connection between you and the AI.**
-(它在你和 AI 之間建立了直接的連結。)
-
-It’s magic.
+**[🇺🇸 English Guide](#-english)** | **[🇭🇰 廣東話教學](#-廣東話-cantonese)**
 
 ---
 
-# 🦁 ChiBot v45.3: Home Edition
+## 🇺🇸 English
 
-> **"It's not in the cloud. It's in your home."** — Steve Jobs
-> **"Latency is zero when the AI lives on your hard drive."** — Elon Musk
+### 🌟 What is ChiBot?
+ChiBot is not a chatbot. It is a **Personal AI Employee** that lives entirely on your local machine.
 
----
+Unlike cloud-based AIs that harvest your data, ChiBot runs 100% locally using **Ollama**. It respects your digital sovereignty, owns its memory, and executes tasks directly on your computer via a Telegram interface.
 
-## 🇺🇸 English: The Experience
+### 🧠 The Boardroom (Architecture)
+ChiBot operates as a multi-agent system (CrewAI). You are not talking to one bot; you are talking to a team:
 
-Today, we are introducing **three** revolutionary products.
+* **🍎 Steve (The Visionary):** Reviews all output. Ensures tone, clarity, and user experience are perfect before sending messages to you.
+* **🚀 Elon (The Architect):** The hardcore engineer. Writes Python tools, executes code, and solves complex logic.
+* **💼 Manager (The Executive):** Handles files, manages local resources, and creates daily briefings.
+* **💻 Developer (The Builder):** Executes raw scripts and handles system operations.
 
-1. **A Proactive Chief of Staff** that prepares your day before you wake up.
-2. **An Autonomous Coder** that builds tools instantly when you ask.
-3. **A Local Intelligence** that runs natively on your machine.
+### 🚀 Key Capabilities
+* **Zero-Latency Logic:** Powered by local models like `Mistral NeMo` or `Qwen 2.5 Coder`.
+* **Full Autonomy:** Can access your File System, search the Web, and run Python scripts.
+* **Smart Secretary:** Reads emails (IMAP), summarizes them, and sends priority alerts.
+* **Creative Control:** Can write scripts to control **Blender** for 3D asset generation.
+* **The Voice:** Auto-writes and deploys Markdown posts to your local Hugo/Jekyll blog.
+* **Secure Pairing:** Uses a Console-to-Telegram 2FA pairing system. No data leaks.
 
-**These are not three separate devices. This is ChiBot.**
+### 📦 Prerequisites
+1.  **Python 3.11+**: [Download Here](https://www.python.org/)
+2.  **Ollama**: [Download Here](https://ollama.com/) (Must be running in background)
+3.  **Git**: [Download Here](https://git-scm.com/)
+4.  **Telegram App**: Your interface to the bot.
 
-### 🏠 Local Native
+### ⚡ Quick Start
 
-We brought the AI down from the cloud. ChiBot runs 100% locally on `localhost`.
-There is no latency. There is no subscription fee to a cloud server.
-It lives in your computer, using your power, to serve only you.
-**It feels incredibly fast and personal.**
+1.  **Clone the Repository:**
+    ```bash
+    git clone [https://github.com/YOUR_USERNAME/ChiBot.git](https://github.com/YOUR_USERNAME/ChiBot.git)
+    cd ChiBot
+    ```
 
-### 🌅 The Morning Briefing
+2.  **Run the Setup Script:**
+    Simply double-click **`chibot_setup.bat`**.
+    * This script handles **everything**: VENV creation, dependencies, model pulling, and `.env` generation.
+    * Follow the on-screen prompts (Language -> Email Setup).
 
-Imagine waking up at **08:00 AM**.
-ChiBot has already scanned your inbox. It has organized your digital life.
-It sends you a simple, elegant summary via Telegram.
-You don't start your day by drowning in emails. You start with clarity.
+3.  **Create a Telegram Bot:**
+    * Search **@BotFather** on Telegram.
+    * Send `/newbot`.
+    * Copy the **HTTP API Token** and paste it into the setup console.
 
-### 🧠 Senior Developer Mode
+4.  **Pairing (Security Check):**
+    * The console will display: `🔐 PAIRING CODE: 123456`.
+    * Open your bot in Telegram and click **Start**.
+    * The bot will say "LOCKED".
+    * Reply with the code `123456`.
+    * **System Online.**
 
-You tell it: *"I want to track Bitcoin prices."*
-It doesn't just give you a link. It **writes the software** for you, right there on your drive.
-It creates the tool using professional libraries (`pandas`, `yfinance`), creates a Dashboard, and hands it to you.
-It turns your natural language into working applications.
-
----
-
-## 🇭🇰 廣東話 (極簡體驗)
-
-**今日，我哋將 AI 帶返屋企。**
-**無需雲端。極致反應。完全自主。**
-
-### 🏠 本地原生 (Local Native)
-
-* **極速:** 跑喺你部機 (Localhost)，無任何網絡延遲。
-* **自主:** 就算斷網，佢依然運作如常。
-* **歸屬:** 佢住喺你部電腦入面，淨係服侍你一個。
-
-### 🌅 晨間匯報 (The Briefing)
-
-* **早晨 08:00:** 佢準時開工 (時間隨你改)。
-* **讀信:** 自動幫你睇晒 Email，俾個重點你。
-* **回顧:** 話你知佢琴晚靜靜雞學咗啲咩新技能。
-
-### 🧠 高級工程師 (Senior Dev)
-
-* **即講即做:** 你話「想寫個股票網」，佢即刻寫 Python Code。
-* **專業:** 識用 `pandas`, `yfinance` 等高級工具。
-* **自我修復:** 每次開機自動檢查代碼，確保運作流暢。
-
----
-
-## ⚡ Quick Start / 快速開波
-
-### 1. Run (執行)
-
-Double-click `chibot_setup.bat`.
-(雙擊 Bat 檔即可。)
-
-### 2. Config (設定)
-
-Select your Brain (**Mistral 12B**) & Set Briefing Time.
-(揀大腦，設時間。)
-
-### 3. Launch (啟動)
-
-Open Telegram and send `/start`.
-(打開 Telegram，輸入 `/start`。)
+### 🎮 Commands
+| Command | Description |
+| :--- | :--- |
+| `/start` | Check system heartbeat and connection status. |
+| `/self` | **Auto-Evolve Mode.** The bot scans its own tools and tries to improve code. |
+| `/tool` | Launches the **Streamlit Dashboard** for visual management. |
+| `/task [prompt]` | Assign a job (e.g., `/task Check tech news and summarize`). |
 
 ---
 
-## 🎮 Command Center / 控制中心
+## 🇭🇰 廣東話 (Cantonese)
 
-| Command | English Action | 廣東話功能 |
-| --- | --- | --- |
-| `/start` | **Wake Up.** Connection check & Greeting. | **開工。** 檢查連線，打個招呼。 |
-| `/self [goal]` | **Evolve.** Start auto-learning loop. | **進化。** 啟動自學 (可加目標)。 |
-| `/task [idea]` | **Build.** Create a specific tool. | **造野。** 落單寫工具 (例如: 寫個貪食蛇)。 |
-| `/tool` | **Dashboard.** Get clickable link. | **睇表。** 攞 Dashboard 連結 (藍色可點擊)。 |
-| `/stop` | **Sleep.** Halt background loop. | **收工。** 慳電模式，停咗個腦佢。 |
+### 🌟 咩係 ChiBot？
+ChiBot 唔係一般嘅 Chatbot，佢係你電腦入面嘅 **私人 AI 夥計**。
+
+出面啲 AI 會將你啲資料傳上雲端，但 ChiBot 係 **100% 本地運行 (Localhost)**。佢用你部機嘅算力，幫你做嘢，而且絕對保密。
+
+### 🧠 董事會架構
+ChiBot 背後有一個「董事會」幫你諗嘢：
+* **🍎 Steve (喬布斯):** 負責把關。Elon 做完嘅嘢，Steve 會審查一次，確保 Output 夠靚、夠人性化先會 Send 俾你。
+* **🚀 Elon (馬斯克):** 技術總監。負責寫 Python Tool、計數、解決技術難題。
+* **💼 Manager (經理):** 負責睇 Email、管理檔案、寫晨間匯報。
+
+### 🚀 佢做到咩？
+* **🧠 本地大腦:** 支援 `Qwen 2.5` 或 `Mistral NeMo`，斷網都用到。
+* **🛠️ 全能工具:** 識得讀寫 File、上網 Search 資料、裝 Python Library。
+* **📧 智能秘書:** 每日朝早幫你睇 Email，寫 Summary 匯報俾你知。
+* **🎨 藝術家:** 識得寫 Script 控制 **Blender** 畫 3D 圖。
+* **✍️ 自動寫 Blog:** 識得自己寫文章，然後 Git Push 去你個 Blog 度。
+* **🔒 安全配對:** 用電腦螢幕顯示密碼，手機輸入，確保只有你連線到。
+
+### ⚡ 點樣開始 (懶人包)
+
+1.  **下載代碼:**
+    ```bash
+    git clone [https://github.com/YOUR_USERNAME/ChiBot.git](https://github.com/YOUR_USERNAME/ChiBot.git)
+    cd ChiBot
+    ```
+
+2.  **執行安裝:**
+    雙擊 **`chibot_setup.bat`**。
+    * 呢個 Script 會搞掂晒所有嘢：開 Venv、裝 Library、Download 模型。
+    * 跟住畫面指示做就得 (揀語言 -> 設定 Email)。
+
+3.  **開 Telegram Bot:**
+    * 喺 Telegram 搵 **@BotFather**。
+    * 輸入 `/newbot`，改個名。
+    * Copy 佢俾你嗰個 **HTTP API Token**。
+    * 喺 `chibot_setup.bat` 畫面貼上。
+
+4.  **首次配對:**
+    * 黑色畫面會顯示：`🔐 配對碼: 123456`。
+    * 打開你個 Telegram Bot，按 **Start**。
+    * 佢會話鎖住咗。
+    * 輸入 `123456`。
+    * **搞掂！** 佢以後淨係認你一個主人。
 
 ---
 
-*Designed for Humans. Built by Intelligence.*
+## 🛡️ Privacy & Security
+* **No Cloud:** Your chats and data stay on your machine.
+* **Git Security:** The repo includes a `.gitignore` to prevent uploading your secrets (`.env`, `brain_memory.json`) to GitHub.
+* **Local Execution:** Code generated by ChiBot runs on your machine. **Review code before running complex tasks.**
+
+---
