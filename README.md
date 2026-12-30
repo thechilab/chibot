@@ -11,6 +11,18 @@
 
 ---
 
+## 🆕 New in v49.0 — Personal Agent Edition
+
+ChiBot is no longer a boardroom of bots. It is **one personal agent** with one name and one voice, modelled on how a personal agent should work:
+
+* **SOUL.md** — an editable personality file that defines who Chibot is: genuinely helpful, opinionated, warm, concise, task-first.
+* **MEMORY.md** — curated long-term memory about you (people, preferences, decisions), read at startup and kept up to date by Chibot.
+* **TASKS.md** — open commitments Chibot has taken on. Unfinished ones resurface in the morning briefing instead of being dropped.
+* **PC Control** — Chibot can see and drive your PC: screenshots, mouse, keyboard, windows, apps, PowerShell. Every action is written to `action_log.txt`. Guarded actions (deleting, publishing, PowerShell) need your `/approve` first, deletes go to a recoverable trash folder, and `/stop` halts everything.
+* **Ask Muse** — when Chibot is stuck, it can escalate to Muse through the Anthropic API (your own API key in `.env`, optional, pay-as-you-go, separate from any Muse subscription) and bring the answer back. This connects Chibot to the Muse *model* via API — it is not a live line to any specific personal agent.
+
+See `UPDATE-v49.md` for the full change list.
+
 ## 🇺🇸 English
 
 ### 🌟 What is ChiBot?
@@ -27,7 +39,7 @@ ChiBot operates as a multi-agent system (CrewAI). You are not talking to one bot
 * **💻 Developer (The Builder):** Executes raw scripts and handles system operations.
 
 ### 🚀 Key Capabilities
-* **Zero-Latency Logic:** Powered by local models like `Mistral NeMo` or `Qwen 2.5 Coder`.
+* **Zero-Latency Logic:** Powered by local models like `Qwen 3` or `Gemma 3`.
 * **Full Autonomy:** Can access your File System, search the Web, and run Python scripts.
 * **Smart Secretary:** Reads emails (IMAP), summarizes them, and sends priority alerts.
 * **Creative Control:** Can write scripts to control **Blender** for 3D asset generation.
@@ -44,8 +56,8 @@ ChiBot operates as a multi-agent system (CrewAI). You are not talking to one bot
 
 1.  **Clone the Repository:**
     ```bash
-    git clone [https://github.com/YOUR_USERNAME/ChiBot.git](https://github.com/YOUR_USERNAME/ChiBot.git)
-    cd ChiBot
+    git clone [https://github.com/thechilab/chibot.git](https://github.com/thechilab/chibot.git)
+    cd chibot
     ```
 
 2.  **Run the Setup Script:**
@@ -72,6 +84,9 @@ ChiBot operates as a multi-agent system (CrewAI). You are not talking to one bot
 | `/self` | **Auto-Evolve Mode.** The bot scans its own tools and tries to improve code. |
 | `/tool` | Launches the **Streamlit Dashboard** for visual management. |
 | `/task [prompt]` | Assign a job (e.g., `/task Check tech news and summarize`). |
+| `/approve` | Approve a guarded PC action (deleting, publishing, PowerShell) for 10 minutes. |
+| `/stop` | Halt all PC control immediately. |
+| `/resume` | Resume PC control after a `/stop`. |
 
 ---
 
@@ -89,7 +104,7 @@ ChiBot 背後有一個「董事會」幫你諗嘢：
 * **💼 Manager (經理):** 負責睇 Email、管理檔案、寫晨間匯報。
 
 ### 🚀 佢做到咩？
-* **🧠 本地大腦:** 支援 `Qwen 2.5` 或 `Mistral NeMo`，斷網都用到。
+* **🧠 本地大腦:** 支援 `Qwen 3` 或 `Gemma 3`，斷網都用到。
 * **🛠️ 全能工具:** 識得讀寫 File、上網 Search 資料、裝 Python Library。
 * **📧 智能秘書:** 每日朝早幫你睇 Email，寫 Summary 匯報俾你知。
 * **🎨 藝術家:** 識得寫 Script 控制 **Blender** 畫 3D 圖。
@@ -100,8 +115,8 @@ ChiBot 背後有一個「董事會」幫你諗嘢：
 
 1.  **下載代碼:**
     ```bash
-    git clone [https://github.com/YOUR_USERNAME/ChiBot.git](https://github.com/YOUR_USERNAME/ChiBot.git)
-    cd ChiBot
+    git clone [https://github.com/thechilab/chibot.git](https://github.com/thechilab/chibot.git)
+    cd chibot
     ```
 
 2.  **執行安裝:**
