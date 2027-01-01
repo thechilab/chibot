@@ -28,6 +28,30 @@ echo  [ ONE AGENT / SOUL + MEMORY / PC CONTROL ]
 echo =======================================================
 echo.
 
+:: --- FAST RESUME (v49.0.2) ---
+set "R_TOK="
+set "R_MODEL="
+set "R_LANG="
+set "R_EM="
+set "R_PW="
+set "R_TM="
+set "R_BLOG="
+set "R_KEY="
+if exist ".env" (
+ for /f "usebackq tokens=1* delims==" %%A in (".env") do (
+  if "%%A"=="TELEGRAM_TOKEN" set "R_TOK=%%B"
+  if "%%A"=="LOCAL_MODEL_NAME" set "R_MODEL=%%B"
+  if "%%A"=="CHIBOT_LANG" set "R_LANG=%%B"
+  if "%%A"=="EMAIL_USER" set "R_EM=%%B"
+  if "%%A"=="EMAIL_PASS" set "R_PW=%%B"
+  if "%%A"=="REPORT_TIME" set "R_TM=%%B"
+  if "%%A"=="BLOG_REPO_PATH" set "R_BLOG=%%B"
+  if "%%A"=="ANTHROPIC_API_KEY" set "R_KEY=%%B"
+ )
+)
+if not "%R_TOK%"=="" if exist "chibot.py" goto :FastResume
+if exist ".env" if exist "chibot.py" goto :TokenOnly
+
 :LangSelect
 echo [STEP 0] Interface Language
 echo  1. English
@@ -953,6 +977,8 @@ set "S_PW="
 set "S_TM=08:00"
 set "S_BLOG=DISABLED"
 set "S_KEY="
+set "S_MODEL="
+set "S_LANG="
 
 if exist ".env" (
  for /f "usebackq tokens=1* delims==" %%A in (".env") do (
@@ -962,9 +988,13 @@ if exist ".env" (
   if "%%A"=="REPORT_TIME" set "S_TM=%%B"
   if "%%A"=="BLOG_REPO_PATH" set "S_BLOG=%%B"
   if "%%A"=="ANTHROPIC_API_KEY" set "S_KEY=%%B"
+  if "%%A"=="LOCAL_MODEL_NAME" set "S_MODEL=%%B"
+  if "%%A"=="CHIBOT_LANG" set "S_LANG=%%B"
  )
 )
 
+if not "%S_MODEL%"=="" set "MODEL=%S_MODEL%"
+if not "%S_LANG%"=="" set "CHIBOT_LANG=%S_LANG%"
 if "%S_TOK%"=="" goto :SetupWizard
 goto :FinalizeEnv
 
@@ -974,9 +1004,16 @@ echo !GUIDE_TG_1!
 echo !GUIDE_TG_2!
 echo !GUIDE_TG_3!
 echo !GUIDE_TG_4!
+:TokenPrompt
 echo.
 echo !MSG_ENTER_TOKEN!
 set /p S_TOK=""
+if not "!S_TOK!"=="" goto :TokenEntered
+echo.
+echo The bot cannot run without a Telegram token. Please paste it to continue. (冇 Token 機械人開唔到，請貼上 Token 繼續。)
+goto :TokenPrompt
+:TokenEntered
+echo TELEGRAM_TOKEN=!S_TOK! > .env
 
 echo.
 echo !MSG_ASK_EMAIL!
@@ -1030,6 +1067,7 @@ echo BLOG_REPO_PATH=!S_BLOG!
 echo ANTHROPIC_API_KEY=!S_KEY!
 echo CLAUDE_MODEL=claude-sonnet-5-6
 ) > .env
+call :MakeLauncher
 
 :Launch
 echo.
@@ -1050,6 +1088,74 @@ python chibot.py
 pause
 exit
 
+:FastResume
+echo.
+echo ChiBot is already set up - starting now. (已完成設定，即刻啟動 ChiBot...)
+if not exist "Start ChiBot.bat" call :MakeLauncher
+goto :Launch
+
+:TokenOnly
+if /i "%R_LANG%"=="hk" goto :TokenOnlyHK
+set "GUIDE_TG_1=👉 Telegram Guide:"
+set "GUIDE_TG_2=   1. Search @BotFather"
+set "GUIDE_TG_3=   2. Send /newbot"
+set "GUIDE_TG_4=   3. Name it -> Copy Token"
+set "MSG_ENTER_TOKEN=Enter Telegram Token:"
+goto :TokenOnlyShow
+:TokenOnlyHK
+set "GUIDE_TG_1=👉 Telegram 教學:"
+set "GUIDE_TG_2=   1. 搜尋 @BotFather"
+set "GUIDE_TG_3=   2. 輸入 /newbot"
+set "GUIDE_TG_4=   3. 改個名 -> Copy 個 Token"
+set "MSG_ENTER_TOKEN=請輸入 Telegram Token:"
+:TokenOnlyShow
+echo.
+echo ChiBot is installed - only the Telegram token is missing. (已安裝，只差 Telegram Token。)
+echo !GUIDE_TG_1!
+echo !GUIDE_TG_2!
+echo !GUIDE_TG_3!
+echo !GUIDE_TG_4!
+:TokenOnlyPrompt
+echo.
+echo !MSG_ENTER_TOKEN!
+set /p R_TOK=""
+if not "%R_TOK%"=="" goto :TokenOnlySave
+echo.
+echo The bot cannot run without a Telegram token. Please paste it to continue. (冇 Token 機械人開唔到，請貼上 Token 繼續。)
+goto :TokenOnlyPrompt
+:TokenOnlySave
+set "S_TOK=%R_TOK%"
+if "%R_MODEL%"=="" set "R_MODEL=qwen3:14b"
+set "MODEL=%R_MODEL%"
+if "%R_LANG%"=="" set "R_LANG=en"
+set "CHIBOT_LANG=%R_LANG%"
+set "S_EM=%R_EM%"
+if "%S_EM%"=="" set "S_EM=DISABLED"
+set "S_PW=%R_PW%"
+if "%S_PW%"=="" set "S_PW=DISABLED"
+set "S_TM=%R_TM%"
+if "%S_TM%"=="" set "S_TM=08:00"
+set "S_BLOG=%R_BLOG%"
+if "%S_BLOG%"=="" set "S_BLOG=DISABLED"
+set "S_KEY=%R_KEY%"
+goto :FinalizeEnv
+
+:MakeLauncher
+> "Start ChiBot.bat" echo @echo off
+>> "Start ChiBot.bat" echo cd /d "%%~dp0"
+>> "Start ChiBot.bat" echo title CHIBOT // LAUNCHER
+>> "Start ChiBot.bat" echo set "CB_TOK="
+>> "Start ChiBot.bat" echo if not exist ".env" goto :NeedSetup
+>> "Start ChiBot.bat" echo for /f "usebackq tokens=1* delims==" %%%%A in (".env") do if "%%%%A"=="TELEGRAM_TOKEN" set "CB_TOK=%%%%B"
+>> "Start ChiBot.bat" echo if "%%CB_TOK%%"=="" goto :NeedSetup
+>> "Start ChiBot.bat" echo python chibot.py
+>> "Start ChiBot.bat" echo pause
+>> "Start ChiBot.bat" echo exit
+>> "Start ChiBot.bat" echo :NeedSetup
+>> "Start ChiBot.bat" echo chibot_setup.bat
+powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $ws = New-Object -ComObject WScript.Shell; $dt = [Environment]::GetFolderPath('Desktop'); $sc = $ws.CreateShortcut((Join-Path $dt 'Start ChiBot.lnk')); $sc.TargetPath = (Join-Path '%CD%' 'Start ChiBot.bat'); $sc.WorkingDirectory = '%CD%'; $sc.Save() } catch { }" >nul 2>&1
+goto :eof
+
 :: === END OF BATCH / START OF PYTHON ===
 import os, sys, random, json, time, threading, requests, datetime, asyncio
 from dotenv import load_dotenv
@@ -1063,6 +1169,14 @@ from agent_loader import load_team
 os.environ["OTEL_SDK_DISABLED"] = "true"
 load_dotenv()
 TOK = os.getenv("TELEGRAM_TOKEN")
+if not TOK:
+    print("=" * 52)
+    print("ChiBot cannot start: the Telegram token is empty.")
+    print("ChiBot 開唔到：Telegram Token 係空嘅。")
+    print("Run Start ChiBot.bat (or chibot_setup.bat) and enter your token from @BotFather.")
+    print("請運行 Start ChiBot.bat（或 chibot_setup.bat），貼上 @BotFather 畀你嘅 Token。")
+    print("=" * 52)
+    sys.exit(0)
 MOD = os.getenv("LOCAL_MODEL_NAME")
 LANG = os.getenv("CHIBOT_LANG", "en")
 TIME = os.getenv("REPORT_TIME", "08:00")
