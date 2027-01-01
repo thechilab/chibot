@@ -28,7 +28,7 @@ echo  [ ONE AGENT / SOUL + MEMORY / PC CONTROL ]
 echo =======================================================
 echo.
 
-:: --- FAST RESUME (v49.0.2) ---
+:: --- FAST RESUME (v49.0.3) ---
 set "R_TOK="
 set "R_MODEL="
 set "R_LANG="
@@ -49,6 +49,21 @@ if exist ".env" (
   if "%%A"=="ANTHROPIC_API_KEY" set "R_KEY=%%B"
  )
 )
+:: --- FALLBACK MESSAGES (v49.0.3): resume paths skip language select, keep INFO lines non-empty ---
+if /i "%R_LANG%"=="hk" goto :ResumeMsgHK
+set "MSG_INFO_1=[INFO] ChiBot is running in SECURE SERVER MODE."
+set "MSG_INFO_2=[INFO] Check Console below for Pairing Code if needed."
+set "MSG_INFO_3=[INFO] Check Telegram for 'Online' status."
+set "MSG_INFO_4=[INFO] Heartbeat: 30s."
+set "MSG_PC_NOTE=[INFO] PC Control is ON: Chibot can see and drive this PC as you. Every action is logged in action_log.txt. Send /stop on Telegram to halt it."
+goto :ResumeMsgDone
+:ResumeMsgHK
+set "MSG_INFO_1=[資訊] ChiBot 現在以伺服器模式運行。"
+set "MSG_INFO_2=[資訊] 如果需要配對碼，請留意下方 Console。"
+set "MSG_INFO_3=[資訊] 請檢查 Telegram 是否顯示 'Online'。"
+set "MSG_INFO_4=[資訊] 心跳頻率: 30秒。"
+set "MSG_PC_NOTE=[資訊] PC 控制已啟用: Chibot 可以以你嘅身份睇同操作呢部電腦。所有動作都會記錄喺 action_log.txt。喺 Telegram 輸入 /stop 可以即時停止。"
+:ResumeMsgDone
 if not "%R_TOK%"=="" if exist "chibot.py" goto :FastResume
 if exist ".env" if exist "chibot.py" goto :TokenOnly
 
@@ -943,6 +958,13 @@ call venv\Scripts\activate
 echo.
 echo %MSG_VENV_INSTALL%
 pip install -r requirements.txt
+python -c "import crewai" 2>nul
+if errorlevel 1 (
+ echo.
+ echo [ERROR] Package install did not complete. Check your network and run chibot_setup.bat again. (套件安裝未完成，請檢查網絡後重新執行 chibot_setup.bat。)
+ pause
+ exit
+)
 
 :: --- CONFIG BRAIN ---
 cls
@@ -1071,8 +1093,22 @@ call :MakeLauncher
 
 :Launch
 echo.
+:: --- SAFE LAUNCH GATE (v49.0.3): run on the venv python, self-heal missing packages ---
+if not exist "venv\Scripts\python.exe" python -m venv venv
+if exist "venv\Scripts\python.exe" (
+ venv\Scripts\python.exe -c "import crewai" 2>nul
+ if errorlevel 1 (
+  if not exist "requirements.txt" (
+   echo [ERROR] requirements.txt is missing. Please run chibot_setup.bat again. (找不到 requirements.txt，請重新執行 chibot_setup.bat。)
+   pause
+   exit
+  )
+  echo [FIX] Python skills missing - installing now... (套件未裝齊，現正補裝...)
+  venv\Scripts\python.exe -m pip install -r requirements.txt
+ )
+)
 echo 🧹 Sanitizing...
-python _sanitizer.py
+if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe _sanitizer.py ) else ( python _sanitizer.py )
 cls
 echo =========================================
 echo 🚀 ChiBot v49.0 (Personal Agent)
@@ -1084,7 +1120,7 @@ echo !MSG_INFO_3!
 echo !MSG_INFO_4!
 echo !MSG_PC_NOTE!
 echo.
-python chibot.py
+if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe chibot.py ) else ( python chibot.py )
 pause
 exit
 
@@ -1148,12 +1184,32 @@ goto :FinalizeEnv
 >> "Start ChiBot.bat" echo if not exist ".env" goto :NeedSetup
 >> "Start ChiBot.bat" echo for /f "usebackq tokens=1* delims==" %%%%A in (".env") do if "%%%%A"=="TELEGRAM_TOKEN" set "CB_TOK=%%%%B"
 >> "Start ChiBot.bat" echo if "%%CB_TOK%%"=="" goto :NeedSetup
->> "Start ChiBot.bat" echo python chibot.py
+>> "Start ChiBot.bat" echo if not exist "venv\Scripts\python.exe" goto :NeedSetup
+>> "Start ChiBot.bat" echo venv\Scripts\python.exe -c "import crewai" 2>nul
+>> "Start ChiBot.bat" echo if errorlevel 1 venv\Scripts\python.exe -m pip install -r requirements.txt
+>> "Start ChiBot.bat" echo venv\Scripts\python.exe chibot.py
 >> "Start ChiBot.bat" echo pause
 >> "Start ChiBot.bat" echo exit
 >> "Start ChiBot.bat" echo :NeedSetup
 >> "Start ChiBot.bat" echo chibot_setup.bat
+echo.
+echo Where should the Start ChiBot shortcut go?
+echo  1. Desktop
+echo  2. Taskbar
+echo  3. Both
+echo  4. Skip
+set /p CB_SC="Select [1-4]: "
+if "%CB_SC%"=="2" goto :PinTaskbar
+if "%CB_SC%"=="4" goto :eof
 powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $ws = New-Object -ComObject WScript.Shell; $dt = [Environment]::GetFolderPath('Desktop'); $sc = $ws.CreateShortcut((Join-Path $dt 'Start ChiBot.lnk')); $sc.TargetPath = (Join-Path '%CD%' 'Start ChiBot.bat'); $sc.WorkingDirectory = '%CD%'; $sc.Save() } catch { }" >nul 2>&1
+if "%CB_SC%"=="3" goto :PinTaskbar
+goto :eof
+:PinTaskbar
+powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $sh = New-Object -ComObject Shell.Application; $fld = $sh.Namespace('%CD%'); $it = $fld.ParseName('Start ChiBot.bat'); $ok = $false; foreach ($v in $it.Verbs()) { if ($v.Name -match 'taskbar|工作列') { $v.DoIt(); $ok = $true; break } }; if (-not $ok) { exit 1 } } catch { exit 1 }" >nul 2>&1
+if errorlevel 1 (
+ echo [INFO] Windows did not allow auto-pin. A Desktop shortcut is ready instead - right-click it and choose Pin to taskbar.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $ws = New-Object -ComObject WScript.Shell; $dt = [Environment]::GetFolderPath('Desktop'); $sc = $ws.CreateShortcut((Join-Path $dt 'Start ChiBot.lnk')); $sc.TargetPath = (Join-Path '%CD%' 'Start ChiBot.bat'); $sc.WorkingDirectory = '%CD%'; $sc.Save() } catch { }" >nul 2>&1
+)
 goto :eof
 
 :: === END OF BATCH / START OF PYTHON ===
