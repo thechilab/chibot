@@ -28,7 +28,7 @@ echo  [ ONE AGENT / SOUL + MEMORY / PC CONTROL ]
 echo =======================================================
 echo.
 
-:: --- FAST RESUME (v49.0.3) ---
+:: --- FAST RESUME (v49.0.4) ---
 set "R_TOK="
 set "R_MODEL="
 set "R_LANG="
@@ -1120,6 +1120,17 @@ echo !MSG_INFO_3!
 echo !MSG_INFO_4!
 echo !MSG_PC_NOTE!
 echo.
+:: --- PAIRING GUIDE (v49.0.4): walk the user to Telegram and the pairing code ---
+echo =========================================================
+echo  NEXT STEP - PAIR WITH TELEGRAM (下一步：配對 Telegram)
+echo =========================================================
+echo  1. Open Telegram on your phone. (在手機開啟 Telegram)
+echo  2. Search for the bot you just created: (搜尋你剛建立的機械人)
+if exist "venv\Scripts\python.exe" venv\Scripts\python.exe -c "import json,urllib.request; t=[l.split('=',1)[1].strip() for l in open('.env',encoding='utf-8') if l.startswith('TELEGRAM_TOKEN=')][0]; d=json.load(urllib.request.urlopen('https://api.telegram.org/bot'+t+'/getMe',timeout=8)); print('     Your bot: @'+d['result']['username']) if d.get('ok') else None" 2>nul
+echo  3. A PAIRING CODE will appear below - send that code to your bot in Telegram. (下面會出現配對碼，把它傳給 Telegram 裡的機械人)
+echo  4. Then send /start to your bot. Done. (再向機械人輸入 /start，完成)
+echo =========================================================
+echo.
 if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe chibot.py ) else ( python chibot.py )
 pause
 exit
@@ -1187,6 +1198,8 @@ goto :FinalizeEnv
 >> "Start ChiBot.bat" echo if not exist "venv\Scripts\python.exe" goto :NeedSetup
 >> "Start ChiBot.bat" echo venv\Scripts\python.exe -c "import crewai" 2>nul
 >> "Start ChiBot.bat" echo if errorlevel 1 venv\Scripts\python.exe -m pip install -r requirements.txt
+>> "Start ChiBot.bat" echo echo.
+>> "Start ChiBot.bat" echo echo  Open Telegram, search for your bot, and send it the PAIRING CODE shown below.
 >> "Start ChiBot.bat" echo venv\Scripts\python.exe chibot.py
 >> "Start ChiBot.bat" echo pause
 >> "Start ChiBot.bat" echo exit
