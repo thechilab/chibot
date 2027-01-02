@@ -28,7 +28,7 @@ echo  [ ONE AGENT / SOUL + MEMORY / PC CONTROL ]
 echo =======================================================
 echo.
 
-:: --- FAST RESUME (v49.0.4) ---
+:: --- FAST RESUME (v49.0.5) ---
 set "R_TOK="
 set "R_MODEL="
 set "R_LANG="
@@ -991,6 +991,13 @@ if "%m%"=="5" (
 echo.
 echo %MSG_MODEL_PULL%
 ollama pull %MODEL%
+ollama list 2>nul | findstr /C:"%MODEL%" >nul
+if errorlevel 1 (
+ echo.
+ echo [ERROR] The brain model %MODEL% did not download. Check your network and run chibot_setup.bat again. (大腦模型下載未完成，請檢查網絡後重新執行 chibot_setup.bat。)
+ pause
+ exit
+)
 
 :: --- ENV CHECK AND JUMP ---
 set "S_TOK="
@@ -1107,6 +1114,33 @@ if exist "venv\Scripts\python.exe" (
   venv\Scripts\python.exe -m pip install -r requirements.txt
  )
 )
+:: --- MODEL CHECK (v49.0.5): Ollama installed, running, and the configured brain downloaded ---
+where ollama >nul 2>&1
+if errorlevel 1 (
+ echo [ERROR] Ollama is not installed. Install it free from https://ollama.com then run this setup again. (未安裝 Ollama，請先到 ollama.com 免費安裝，再重新執行。)
+ pause
+ exit
+)
+set "CB_MODEL="
+if exist ".env" for /f "usebackq tokens=1* delims==" %%A in (".env") do if "%%A"=="LOCAL_MODEL_NAME" set "CB_MODEL=%%B"
+if "%CB_MODEL%"=="" set "CB_MODEL=qwen3:14b"
+ollama list >nul 2>&1
+if errorlevel 1 (
+ echo [FIX] Starting Ollama... (現正啟動 Ollama...)
+ start "" /min ollama serve
+ ping -n 6 127.0.0.1 >nul
+)
+ollama list 2>nul | findstr /C:"%CB_MODEL%" >nul
+if errorlevel 1 (
+ echo [FIX] Brain model %CB_MODEL% is not downloaded yet - downloading now. This is a big file and can take a while... (大腦模型 %CB_MODEL% 未下載，現正下載，檔案頗大，需時較久...)
+ ollama pull %CB_MODEL%
+ ollama list 2>nul | findstr /C:"%CB_MODEL%" >nul
+ if errorlevel 1 (
+  echo [ERROR] Model %CB_MODEL% could not be downloaded. Check your network, then run: ollama pull %CB_MODEL% (模型下載失敗，請檢查網絡後執行 ollama pull 補回。)
+  pause
+  exit
+ )
+)
 echo 🧹 Sanitizing...
 if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe _sanitizer.py ) else ( python _sanitizer.py )
 cls
@@ -1200,6 +1234,11 @@ goto :FinalizeEnv
 >> "Start ChiBot.bat" echo if errorlevel 1 venv\Scripts\python.exe -m pip install -r requirements.txt
 >> "Start ChiBot.bat" echo echo.
 >> "Start ChiBot.bat" echo echo  Open Telegram, search for your bot, and send it the PAIRING CODE shown below.
+>> "Start ChiBot.bat" echo set "CB_MODEL="
+>> "Start ChiBot.bat" echo for /f "usebackq tokens=1* delims==" %%%%A in (".env") do if "%%%%A"=="LOCAL_MODEL_NAME" set "CB_MODEL=%%%%B"
+>> "Start ChiBot.bat" echo if "%%CB_MODEL%%"=="" set "CB_MODEL=qwen3:14b"
+>> "Start ChiBot.bat" echo ollama list 2>nul | findstr /C:"%%CB_MODEL%%" >nul
+>> "Start ChiBot.bat" echo if errorlevel 1 ollama pull %%CB_MODEL%%
 >> "Start ChiBot.bat" echo venv\Scripts\python.exe chibot.py
 >> "Start ChiBot.bat" echo pause
 >> "Start ChiBot.bat" echo exit
