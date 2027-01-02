@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal enabledelayedexpansion
 color 0b
-title CHIBOT // v49.0 PERSONAL AGENT
+title CHIBOT // v49.0.7 PERSONAL AGENT
 
 if "%1"=="--launched" goto :StartSetup
 if exist "chibot.py" goto :StartSetup
@@ -26,9 +26,10 @@ echo     #######  ##     ##  ####  ########   #######      ##
 echo.
 echo  [ ONE AGENT / SOUL + MEMORY / PC CONTROL ]
 echo =======================================================
+echo  Installer v49.0.7 - one click, self-checking until ChiBot runs
 echo.
 
-:: --- FAST RESUME (v49.0.6) ---
+:: --- FAST RESUME (v49.0.7) ---
 set "R_TOK="
 set "R_MODEL="
 set "R_LANG="
@@ -1116,7 +1117,7 @@ if exist "venv\Scripts\python.exe" (
   if errorlevel 1 echo [WARN] The package check still fails, but pip reports the packages installed - starting ChiBot anyway. If something is really wrong, its own error will show below. (套件檢查仍未通過，但 pip 顯示已裝齊，照常啟動；若真有問題，錯誤會在下面顯示。)
  )
 )
-:: --- MODEL CHECK (v49.0.5): Ollama installed, running, and the configured brain downloaded ---
+:: --- MODEL CHECK (v49.0.7): verify through the Ollama API, retry until the server answers ---
 where ollama >nul 2>&1
 if errorlevel 1 (
  echo [E2] Ollama is not installed. Install it free from https://ollama.com then run this setup again. (未安裝 Ollama，請先到 ollama.com 免費安裝，再重新執行。)
@@ -1126,17 +1127,32 @@ if errorlevel 1 (
 set "CB_MODEL="
 if exist ".env" for /f "usebackq tokens=1* delims==" %%A in (".env") do if "%%A"=="LOCAL_MODEL_NAME" set "CB_MODEL=%%B"
 if "%CB_MODEL%"=="" set "CB_MODEL=qwen3:14b"
-ollama list >nul 2>&1
-if errorlevel 1 (
- echo [FIX] Starting Ollama... (現正啟動 Ollama...)
+set "CB_UP="
+curl -s -m 5 http://localhost:11434/api/tags > "%TEMP%\chibot_tags.json" 2>nul
+if not errorlevel 1 set "CB_UP=1"
+if not defined CB_UP (
+ echo [FIX] Starting Ollama and waiting until it answers... (現正啟動 Ollama，等它回應...)
  start "" /min ollama serve
- ping -n 6 127.0.0.1 >nul
+ for /L %%N in (1,1,10) do (
+  if not defined CB_UP (
+   ping -n 4 127.0.0.1 >nul
+   curl -s -m 5 http://localhost:11434/api/tags > "%TEMP%\chibot_tags.json" 2>nul
+   if not errorlevel 1 set "CB_UP=1"
+  )
+ )
 )
-ollama list 2>nul | findstr /C:"%CB_MODEL%" >nul
+if not defined CB_UP (
+ echo [E4] Ollama is installed but did not start. Open the Ollama app once from the Start menu, then run this setup again. (Ollama 已安裝但未能啟動，請先在開始功能表開一次 Ollama 應用程式，再重新執行。)
+ pause
+ exit
+)
+echo [OK] Ollama server is running. (Ollama 已在運行)
+findstr /C:"%CB_MODEL%" "%TEMP%\chibot_tags.json" >nul
 if errorlevel 1 (
  echo [FIX] Brain model %CB_MODEL% is not downloaded yet - downloading now. This is a big file and can take a while... (大腦模型 %CB_MODEL% 未下載，現正下載，檔案頗大，需時較久...)
  ollama pull %CB_MODEL%
- ollama list 2>nul | findstr /C:"%CB_MODEL%" >nul
+ curl -s -m 5 http://localhost:11434/api/tags > "%TEMP%\chibot_tags.json" 2>nul
+ findstr /C:"%CB_MODEL%" "%TEMP%\chibot_tags.json" >nul
  if errorlevel 1 (
   echo [E3] Model %CB_MODEL% could not be downloaded. Check your network, then run: ollama pull %CB_MODEL% (模型下載失敗，請檢查網絡後執行 ollama pull 補回。)
   pause
@@ -1148,7 +1164,7 @@ echo 🧹 Sanitizing...
 if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe _sanitizer.py ) else ( python _sanitizer.py )
 cls
 echo =========================================
-echo 🚀 ChiBot v49.0 (Personal Agent)
+echo 🚀 ChiBot v49.0.7 (Personal Agent)
 echo =========================================
 echo.
 echo !MSG_INFO_1!
