@@ -76,6 +76,9 @@ You have an old installer file. Download the latest `chibot_setup.bat` and repla
 **"ModuleNotFoundError: No module named 'crewai'"**
 Also an old-version problem (fixed in v49.0.3). Update the installer as above and run it — the new version repairs itself. On v49.0.3 or later this should not appear.
 
+**The bot starts but cannot answer / the crew task fails**
+The brain model is missing. From v49.0.5 the installer and Start ChiBot.bat check for this themselves: they read the model name from `.env`, and if it is not downloaded they run `ollama pull` for you before starting. On an older version, run `ollama pull qwen3:14b` yourself (use the model name in your `.env`), wait for the download, then ask the bot again.
+
 **Long red tracebacks ending in "getaddrinfo failed" or "NetworkError"**
 ChiBot is fine — your PC cannot reach Telegram (`api.telegram.org`) at that moment. ChiBot keeps retrying on its own and connects when the network works. Check: open `https://api.telegram.org` in a browser. If it does not load, try turning your VPN off or on, another network (phone hotspot), or set your DNS to `1.1.1.1`.
 
