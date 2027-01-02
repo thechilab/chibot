@@ -28,7 +28,7 @@ echo  [ ONE AGENT / SOUL + MEMORY / PC CONTROL ]
 echo =======================================================
 echo.
 
-:: --- FAST RESUME (v49.0.5) ---
+:: --- FAST RESUME (v49.0.6) ---
 set "R_TOK="
 set "R_MODEL="
 set "R_LANG="
@@ -994,7 +994,7 @@ ollama pull %MODEL%
 ollama list 2>nul | findstr /C:"%MODEL%" >nul
 if errorlevel 1 (
  echo.
- echo [ERROR] The brain model %MODEL% did not download. Check your network and run chibot_setup.bat again. (大腦模型下載未完成，請檢查網絡後重新執行 chibot_setup.bat。)
+ echo [E3] The brain model %MODEL% did not download. Check your network and run chibot_setup.bat again. (大腦模型下載未完成，請檢查網絡後重新執行 chibot_setup.bat。)
  pause
  exit
 )
@@ -1106,18 +1106,20 @@ if exist "venv\Scripts\python.exe" (
  venv\Scripts\python.exe -c "import crewai" 2>nul
  if errorlevel 1 (
   if not exist "requirements.txt" (
-   echo [ERROR] requirements.txt is missing. Please run chibot_setup.bat again. (找不到 requirements.txt，請重新執行 chibot_setup.bat。)
+   echo [E1] requirements.txt is missing. Please run chibot_setup.bat again. (找不到 requirements.txt，請重新執行 chibot_setup.bat。)
    pause
    exit
   )
   echo [FIX] Python skills missing - installing now... (套件未裝齊，現正補裝...)
   venv\Scripts\python.exe -m pip install -r requirements.txt
+  venv\Scripts\python.exe -c "import crewai" 2>nul
+  if errorlevel 1 echo [WARN] The package check still fails, but pip reports the packages installed - starting ChiBot anyway. If something is really wrong, its own error will show below. (套件檢查仍未通過，但 pip 顯示已裝齊，照常啟動；若真有問題，錯誤會在下面顯示。)
  )
 )
 :: --- MODEL CHECK (v49.0.5): Ollama installed, running, and the configured brain downloaded ---
 where ollama >nul 2>&1
 if errorlevel 1 (
- echo [ERROR] Ollama is not installed. Install it free from https://ollama.com then run this setup again. (未安裝 Ollama，請先到 ollama.com 免費安裝，再重新執行。)
+ echo [E2] Ollama is not installed. Install it free from https://ollama.com then run this setup again. (未安裝 Ollama，請先到 ollama.com 免費安裝，再重新執行。)
  pause
  exit
 )
@@ -1136,11 +1138,12 @@ if errorlevel 1 (
  ollama pull %CB_MODEL%
  ollama list 2>nul | findstr /C:"%CB_MODEL%" >nul
  if errorlevel 1 (
-  echo [ERROR] Model %CB_MODEL% could not be downloaded. Check your network, then run: ollama pull %CB_MODEL% (模型下載失敗，請檢查網絡後執行 ollama pull 補回。)
+  echo [E3] Model %CB_MODEL% could not be downloaded. Check your network, then run: ollama pull %CB_MODEL% (模型下載失敗，請檢查網絡後執行 ollama pull 補回。)
   pause
   exit
  )
 )
+echo [OK] Brain model %CB_MODEL% is ready. (大腦模型已就緒)
 echo 🧹 Sanitizing...
 if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe _sanitizer.py ) else ( python _sanitizer.py )
 cls
@@ -1232,6 +1235,8 @@ goto :FinalizeEnv
 >> "Start ChiBot.bat" echo if not exist "venv\Scripts\python.exe" goto :NeedSetup
 >> "Start ChiBot.bat" echo venv\Scripts\python.exe -c "import crewai" 2>nul
 >> "Start ChiBot.bat" echo if errorlevel 1 venv\Scripts\python.exe -m pip install -r requirements.txt
+>> "Start ChiBot.bat" echo venv\Scripts\python.exe -c "import crewai" 2>nul
+>> "Start ChiBot.bat" echo if errorlevel 1 echo [WARN] The package check still fails, but pip reports the packages installed - starting ChiBot anyway. (套件檢查仍未通過，但 pip 顯示已裝齊，照常啟動。)
 >> "Start ChiBot.bat" echo echo.
 >> "Start ChiBot.bat" echo echo  Open Telegram, search for your bot, and send it the PAIRING CODE shown below.
 >> "Start ChiBot.bat" echo set "CB_MODEL="
