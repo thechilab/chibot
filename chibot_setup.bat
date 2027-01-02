@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal enabledelayedexpansion
 color 0b
-title CHIBOT // v49.0.8 PERSONAL AGENT
+title CHIBOT // v49.0.9 PERSONAL AGENT
 
 if "%1"=="--launched" goto :StartSetup
 if exist "chibot.py" goto :StartSetup
@@ -14,6 +14,7 @@ start "" "%~nx0" --launched
 exit
 
 :StartSetup
+echo [LOG] %DATE% %TIME% installer v49.0.9 started>> setup_log.txt
 cls
 echo.
 echo    ########  ##     ##  ####  ########   #######   ######## 
@@ -26,10 +27,10 @@ echo     #######  ##     ##  ####  ########   #######      ##
 echo.
 echo  [ ONE AGENT / SOUL + MEMORY / PC CONTROL ]
 echo =======================================================
-echo  Installer v49.0.8 - one click, self-checking until ChiBot runs
+echo  Installer v49.0.9 - one click, self-checking until ChiBot runs
 echo.
 
-:: --- FAST RESUME (v49.0.8) ---
+:: --- FAST RESUME (v49.0.9) ---
 set "R_TOK="
 set "R_MODEL="
 set "R_LANG="
@@ -1101,7 +1102,8 @@ call :MakeLauncher
 
 :Launch
 echo.
-:: --- SAFE LAUNCH GATE (v49.0.3): run on the venv python, self-heal missing packages ---
+:: --- SAFE LAUNCH GATE (v49.0.9): run on the venv python, self-heal missing packages ---
+echo [LOG] %DATE% %TIME% launch gate start>> setup_log.txt
 if not exist "venv\Scripts\python.exe" python -m venv venv
 if exist "venv\Scripts\python.exe" (
  venv\Scripts\python.exe -m pip show crewai >nul 2>&1
@@ -1113,15 +1115,18 @@ if exist "venv\Scripts\python.exe" (
   )
   echo [FIX] Python skills missing - installing now... (套件未裝齊，現正補裝...)
   venv\Scripts\python.exe -m pip install -r requirements.txt
+  echo [LOG] %DATE% %TIME% packages reinstall finished>> setup_log.txt
   venv\Scripts\python.exe -m pip show crewai >nul 2>&1
   if errorlevel 1 echo [WARN] The package check still fails, but the packages are present - starting ChiBot anyway. If something is really wrong, its own error will show below. (套件檢查仍未通過，但 pip 顯示已裝齊，照常啟動；若真有問題，錯誤會在下面顯示。)
  )
 )
 echo [STEP] Checking the brain - Ollama server and model... (檢查大腦：Ollama 與模型...)
-:: --- MODEL CHECK (v49.0.8): verify through the Ollama API, retry until the server answers ---
+echo [LOG] %DATE% %TIME% model check start>> setup_log.txt
+:: --- MODEL CHECK (v49.0.9): verify through the Ollama API, retry until the server answers ---
 where ollama >nul 2>&1
 if errorlevel 1 (
- echo [E2] Ollama is not installed. Install it free from https://ollama.com then run this setup again. (未安裝 Ollama，請先到 ollama.com 免費安裝，再重新執行。)
+ echo [LOG] %DATE% %TIME% E2 ollama not installed>> setup_log.txt
+echo [E2] Ollama is not installed. Install it free from https://ollama.com then run this setup again. (未安裝 Ollama，請先到 ollama.com 免費安裝，再重新執行。)
  pause
  exit
 )
@@ -1133,6 +1138,7 @@ curl -s -m 5 http://localhost:11434/api/tags > "%TEMP%\chibot_tags.json" 2>nul
 if not errorlevel 1 set "CB_UP=1"
 if not defined CB_UP (
  echo [FIX] Starting Ollama and waiting until it answers... (現正啟動 Ollama，等它回應...)
+ echo [LOG] %DATE% %TIME% starting ollama server>> setup_log.txt
  start "" /min ollama serve
  for /L %%N in (1,1,10) do (
   if not defined CB_UP (
@@ -1143,11 +1149,13 @@ if not defined CB_UP (
  )
 )
 if not defined CB_UP (
+ echo [LOG] %DATE% %TIME% E4 ollama server did not start>> setup_log.txt
  echo [E4] Ollama is installed but did not start. Open the Ollama app once from the Start menu, then run this setup again. (Ollama 已安裝但未能啟動，請先在開始功能表開一次 Ollama 應用程式，再重新執行。)
  pause
  exit
 )
 echo [OK] Ollama server is running. (Ollama 已在運行)
+echo [LOG] %DATE% %TIME% ollama server ok>> setup_log.txt
 findstr /C:"%CB_MODEL%" "%TEMP%\chibot_tags.json" >nul
 if errorlevel 1 (
  echo [FIX] Brain model %CB_MODEL% is not downloaded yet - downloading now. This is a big file and can take a while... (大腦模型 %CB_MODEL% 未下載，現正下載，檔案頗大，需時較久...)
@@ -1155,17 +1163,19 @@ if errorlevel 1 (
  curl -s -m 5 http://localhost:11434/api/tags > "%TEMP%\chibot_tags.json" 2>nul
  findstr /C:"%CB_MODEL%" "%TEMP%\chibot_tags.json" >nul
  if errorlevel 1 (
+  echo [LOG] %DATE% %TIME% E3 model download failed>> setup_log.txt
   echo [E3] Model %CB_MODEL% could not be downloaded. Check your network, then run: ollama pull %CB_MODEL% (模型下載失敗，請檢查網絡後執行 ollama pull 補回。)
   pause
   exit
  )
 )
 echo [OK] Brain model %CB_MODEL% is ready. (大腦模型已就緒)
+echo [LOG] %DATE% %TIME% model ready>> setup_log.txt
 echo 🧹 Sanitizing...
 if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe _sanitizer.py ) else ( python _sanitizer.py )
 cls
 echo =========================================
-echo 🚀 ChiBot v49.0.8 (Personal Agent)
+echo 🚀 ChiBot v49.0.9 (Personal Agent)
 echo =========================================
 echo.
 echo !MSG_INFO_1!
@@ -1195,6 +1205,7 @@ pause
 exit
 
 :FastResume
+echo [LOG] %DATE% %TIME% fast resume path>> setup_log.txt
 echo.
 echo ChiBot is already set up - starting now. (已完成設定，即刻啟動 ChiBot...)
 if not exist "Start ChiBot.bat" call :MakeLauncher
