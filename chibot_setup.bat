@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal enabledelayedexpansion
 color 0b
-title CHIBOT // v49.0.7 PERSONAL AGENT
+title CHIBOT // v49.0.8 PERSONAL AGENT
 
 if "%1"=="--launched" goto :StartSetup
 if exist "chibot.py" goto :StartSetup
@@ -26,10 +26,10 @@ echo     #######  ##     ##  ####  ########   #######      ##
 echo.
 echo  [ ONE AGENT / SOUL + MEMORY / PC CONTROL ]
 echo =======================================================
-echo  Installer v49.0.7 - one click, self-checking until ChiBot runs
+echo  Installer v49.0.8 - one click, self-checking until ChiBot runs
 echo.
 
-:: --- FAST RESUME (v49.0.7) ---
+:: --- FAST RESUME (v49.0.8) ---
 set "R_TOK="
 set "R_MODEL="
 set "R_LANG="
@@ -1104,7 +1104,7 @@ echo.
 :: --- SAFE LAUNCH GATE (v49.0.3): run on the venv python, self-heal missing packages ---
 if not exist "venv\Scripts\python.exe" python -m venv venv
 if exist "venv\Scripts\python.exe" (
- venv\Scripts\python.exe -c "import crewai" 2>nul
+ venv\Scripts\python.exe -m pip show crewai >nul 2>&1
  if errorlevel 1 (
   if not exist "requirements.txt" (
    echo [E1] requirements.txt is missing. Please run chibot_setup.bat again. (找不到 requirements.txt，請重新執行 chibot_setup.bat。)
@@ -1113,11 +1113,12 @@ if exist "venv\Scripts\python.exe" (
   )
   echo [FIX] Python skills missing - installing now... (套件未裝齊，現正補裝...)
   venv\Scripts\python.exe -m pip install -r requirements.txt
-  venv\Scripts\python.exe -c "import crewai" 2>nul
-  if errorlevel 1 echo [WARN] The package check still fails, but pip reports the packages installed - starting ChiBot anyway. If something is really wrong, its own error will show below. (套件檢查仍未通過，但 pip 顯示已裝齊，照常啟動；若真有問題，錯誤會在下面顯示。)
+  venv\Scripts\python.exe -m pip show crewai >nul 2>&1
+  if errorlevel 1 echo [WARN] The package check still fails, but the packages are present - starting ChiBot anyway. If something is really wrong, its own error will show below. (套件檢查仍未通過，但 pip 顯示已裝齊，照常啟動；若真有問題，錯誤會在下面顯示。)
  )
 )
-:: --- MODEL CHECK (v49.0.7): verify through the Ollama API, retry until the server answers ---
+echo [STEP] Checking the brain - Ollama server and model... (檢查大腦：Ollama 與模型...)
+:: --- MODEL CHECK (v49.0.8): verify through the Ollama API, retry until the server answers ---
 where ollama >nul 2>&1
 if errorlevel 1 (
  echo [E2] Ollama is not installed. Install it free from https://ollama.com then run this setup again. (未安裝 Ollama，請先到 ollama.com 免費安裝，再重新執行。)
@@ -1164,7 +1165,7 @@ echo 🧹 Sanitizing...
 if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe _sanitizer.py ) else ( python _sanitizer.py )
 cls
 echo =========================================
-echo 🚀 ChiBot v49.0.7 (Personal Agent)
+echo 🚀 ChiBot v49.0.8 (Personal Agent)
 echo =========================================
 echo.
 echo !MSG_INFO_1!
@@ -1184,7 +1185,12 @@ echo  3. A PAIRING CODE will appear below - send that code to your bot in Telegr
 echo  4. Then send /start to your bot. Done. (再向機械人輸入 /start，完成)
 echo =========================================================
 echo.
+echo [LOG] %DATE% %TIME% all checks passed, model %CB_MODEL%>> setup_log.txt
+echo [STEP] All checks passed - starting ChiBot now. (全部檢查通過，現正啟動 ChiBot)
 if exist "venv\Scripts\python.exe" ( venv\Scripts\python.exe chibot.py ) else ( python chibot.py )
+set "CB_EXIT=%errorlevel%"
+echo [LOG] %DATE% %TIME% ChiBot exit code %CB_EXIT%>> setup_log.txt
+echo ChiBot has stopped (exit code %CB_EXIT%). If it did not start properly, send setup_log.txt from this folder for diagnosis. (ChiBot 已停止；若未能正常啟動，請把此資料夾的 setup_log.txt 傳給支援。)
 pause
 exit
 
